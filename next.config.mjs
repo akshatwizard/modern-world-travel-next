@@ -33,6 +33,20 @@ const nextConfig = {
       { source: "/destination/mathura-packages/vishram-ghat-mathura-", destination: "/destination/mathura-packages/vishram-ghat-mathura", permanent: true },
       { source: "/destination/mount-abu-packages/dilwara-temples-", destination: "/destination/mount-abu-packages/dilwara-temples", permanent: true },
       { source: "/destination/vrindavan-packages/banke-bihari-temple-", destination: "/destination/vrindavan-packages/banke-bihari-temple", permanent: true },
+
+      // Duplicate city records merged into one canonical city each
+      // (api_front_module update 7005). Specific rules above win because
+      // Next.js checks redirects in order.
+      { source: "/city/varanasi-packages", destination: "/city/varanasi-sarnath-packages", permanent: true },
+      { source: "/city/gaya-packages", destination: "/city/gaya-bodhgaya-packages", permanent: true },
+      { source: "/city/kashi-vishwanath-temple-packages", destination: "/destination/varanasi-sarnath-packages/kashi-vishwanath-temple", permanent: true },
+      { source: "/city/krabi-old-3941-packages", destination: "/city/krabi-packages", permanent: true },
+      { source: "/city/phuket-old-2361-packages", destination: "/city/phuket-packages", permanent: true },
+      { source: "/city/varanasi-sarnath-old-2646-packages", destination: "/city/varanasi-sarnath-packages", permanent: true },
+      { source: "/destination/varanasi-packages/:slug", destination: "/destination/varanasi-sarnath-packages/:slug", permanent: true },
+      { source: "/destination/gaya-packages/:slug", destination: "/destination/gaya-bodhgaya-packages/:slug", permanent: true },
+      { source: "/destination/-krabi--packages/:slug", destination: "/destination/krabi-packages/:slug", permanent: true },
+      { source: "/destination/phuket--packages/:slug", destination: "/destination/phuket-packages/:slug", permanent: true },
     ];
   },
 };
