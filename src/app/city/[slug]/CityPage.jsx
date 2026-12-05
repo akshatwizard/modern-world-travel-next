@@ -121,7 +121,7 @@ export default function CityPage({ initialData }) {
                                 <div className="single-tour-inner">
                                     {city.city_details && (
                                         <div className="city-description mb-5">
-                                            <p className="text-lg" dangerouslySetInnerHTML={{ __html: city.city_details }} />
+                                            <div className="text-lg" dangerouslySetInnerHTML={{ __html: city.city_details }} />
                                         </div>
                                     )}
                                     {destinations.length > 0 && (
@@ -156,13 +156,13 @@ export default function CityPage({ initialData }) {
                                                                     </div>
                                                                 )}
                                                             </div>
-                                                            {destination.timings && destination.timings.length > 0 && (
+                                                            {(destination.timings || destination.timing) && (destination.timings || destination.timing).length > 0 && (
                                                                 <>
                                                                     <div className="destination-time-title mt-4">
                                                                         <h4 className="text-xl md:text-2xl font-semibold text-20 text-white fw-500 table-title">Important Timings</h4>
                                                                     </div>
                                                                     <div className="table-format">
-                                                                        <div dangerouslySetInnerHTML={{ __html: destination.timings }} />
+                                                                        <div dangerouslySetInnerHTML={{ __html: destination.timings || destination.timing }} />
                                                                     </div>
                                                                 </>
                                                             )}
