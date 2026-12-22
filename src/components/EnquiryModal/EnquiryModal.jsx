@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect } from 'react';
+import { isPhone, PHONE_HINT } from "@/lib/contact-fields";
 import { toast, Toaster } from 'react-hot-toast';
 
 const EnquiryModal = ({ isOpen, onClose, title = "Contact Us", currentUrl = "" }) => {
@@ -56,8 +57,8 @@ const EnquiryModal = ({ isOpen, onClose, title = "Contact Us", currentUrl = "" }
         }
         if (!formData.phone.trim()) {
         newErrors.phone = 'Phone number is required';
-        } else if (!/^\d{10}$/.test(formData.phone.trim())) {
-            newErrors.phone = 'Phone number must be 10 digits';
+        } else if (!isPhone(formData.phone)) {
+            newErrors.phone = PHONE_HINT;
         }
         if (formData.email.trim()) {
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
@@ -293,7 +294,7 @@ const EnquiryModal = ({ isOpen, onClose, title = "Contact Us", currentUrl = "" }
                                         id="phone"
                                         value={formData.phone}
                                         onChange={handleChange}
-                                        maxLength={10}
+                                        maxLength={20}
                                         className={`w-full px-4 py-3 bg-white/10 border rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white/30 transition-all text-sm ${errors.phone
                                             ? 'border-red-500 focus:border-red-500'
                                             : 'border-white/20 focus:border-transparent'

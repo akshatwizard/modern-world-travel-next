@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect } from 'react';
+import { isPhone, PHONE_HINT } from "@/lib/contact-fields";
 import { toast, Toaster } from 'react-hot-toast';
 
 const FORM_CITIES = ['', 'Bodhgaya', 'Ayodhya', 'Prayagraj', 'Varanasi (Kashi)'];
@@ -99,7 +100,7 @@ export const EnquiryVaranasiAirportModal = ({ isOpen, onClose, defaultCity, curr
       
       case 'phone':
         if (!value.trim()) return 'Phone number is required';
-        if (!/^\d{10}$/.test(value.trim())) return 'Phone number must be 10 digits';
+        if (!isPhone(value)) return PHONE_HINT;
         return '';
       
       case 'email':
@@ -343,7 +344,7 @@ export const EnquiryVaranasiAirportModal = ({ isOpen, onClose, defaultCity, curr
                       placeholder="9876543210"
                       value={formData.phone}
                       onChange={handleChange}
-                      maxLength={10}
+                      maxLength={20}
                       className={fieldCls(errors.phone)}
                       disabled={isSubmitting}
                     />
