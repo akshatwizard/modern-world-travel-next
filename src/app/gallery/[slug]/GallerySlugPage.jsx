@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from 'react';
 import BreadcrumbHeader from '@/components/BreadcrumbHeader/BreadcrumbHeader';
 import { Heading } from '@/components/Heading/Heading';
 import Link from 'next/link';
+import SmartImage from '@/components/Media/SmartImage';
 
 import '@fancyapps/ui/dist/fancybox/fancybox.css';
 import { Fancybox as NativeFancybox } from '@fancyapps/ui';
@@ -58,8 +59,8 @@ export default function GallerySlugPage({ initialData }) {
     return (
         <>
             {/* <BreadcrumbHeader
-                desktopImage="/assets/img/pageHeader/1.jpg"
-                mobileImage="/assets/img/pageHeader/1.jpg"
+                desktopImage="/assets/img/pageHeader/1.webp"
+                mobileImage="/assets/img/pageHeader/1.webp"
                 shapeImage="/assets/img/hero/1/shape.svg"
                 title={section?.heading || 'Gallery'}
                 subtitle={section?.sub_heading || ''}
@@ -100,12 +101,12 @@ export default function GallerySlugPage({ initialData }) {
                             <div className="absolute -right-3 -top-3 hidden h-full w-full rounded-3xl border-2 border-[#eb6605]/40 lg:block" />
                             <div className="relative overflow-hidden rounded-3xl shadow-2xl">
                                 <img
-                                    src="/assets/img/pageHeader/1.jpg"
+                                    src="/assets/img/pageHeader/1.webp"
                                     alt={section?.heading || "Gallery"}
                                     className="hidden h-[420px] w-full object-cover md:block"
                                 />
                                 <img
-                                    src="/assets/img/pageHeader/1.jpg"
+                                    src="/assets/img/pageHeader/1.webp"
                                     alt={section?.heading || "Gallery"}
                                     className="h-64 w-full object-cover md:hidden"
                                 />
@@ -149,14 +150,11 @@ export default function GallerySlugPage({ initialData }) {
                                                                 rel="noopener noreferrer"
                                                                 className="block w-full h-full relative"
                                                             >
-                                                                <img
+                                                                <SmartImage
                                                                     src={image}
                                                                     alt={title || `Image ${item.id}`}
                                                                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                                                                    loading="lazy"
-                                                                    onError={(e) => {
-                                                                        e.currentTarget.src = '/assets/modern-img/varanasi-sarnath.jpg';
-                                                                    }}
+                                                            sizes="(max-width: 575px) 92vw, (max-width: 991px) 46vw, 370px"
                                                                 />
                                                                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                                                             </a>
@@ -167,14 +165,11 @@ export default function GallerySlugPage({ initialData }) {
                                                                 data-caption={title || `Image ${item.id}`}
                                                                 className="block w-full h-full relative"
                                                             >
-                                                                <img
+                                                                <SmartImage
                                                                     src={image}
                                                                     alt={title || `Image ${item.id}`}
                                                                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                                                                    loading="lazy"
-                                                                    onError={(e) => {
-                                                                        e.currentTarget.src = '/assets/modern-img/varanasi-sarnath.jpg';
-                                                                    }}
+                                                            sizes="(max-width: 575px) 92vw, (max-width: 991px) 46vw, 370px"
                                                                 />
                                                             </a>
                                                         )}
@@ -250,14 +245,11 @@ export default function GallerySlugPage({ initialData }) {
                                                             rel="noopener noreferrer"
                                                             className="block w-full h-full"
                                                         >
-                                                            <img
+                                                            <SmartImage
                                                                 src={image}
                                                                 alt={title || `Portrait ${index + 1}`}
                                                                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                                                                loading="lazy"
-                                                                onError={(e) => {
-                                                                    e.currentTarget.src = '/assets/modern-img/varanasi-sarnath.jpg';
-                                                                }}
+                                                            sizes="(max-width: 575px) 92vw, (max-width: 991px) 46vw, 370px"
                                                             />
                                                         </a>
                                                     ) : (
@@ -267,14 +259,11 @@ export default function GallerySlugPage({ initialData }) {
                                                             data-caption={title || `Portrait ${index + 1}`}
                                                             className="block w-full h-full"
                                                         >
-                                                            <img
+                                                            <SmartImage
                                                                 src={image}
                                                                 alt={title || `Portrait ${index + 1}`}
                                                                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                                                                loading="lazy"
-                                                                onError={(e) => {
-                                                                    e.currentTarget.src = '/assets/modern-img/varanasi-sarnath.jpg';
-                                                                }}
+                                                            sizes="(max-width: 575px) 92vw, (max-width: 991px) 46vw, 370px"
                                                             />
                                                         </a>
                                                     )}

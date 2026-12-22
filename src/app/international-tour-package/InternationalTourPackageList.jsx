@@ -13,8 +13,8 @@ export function InternationalTourPackageList({ initialData }) {
     return (
         <>
             {/* <BreadcrumbHeader
-                desktopImage="/assets/img/hero/1.png"
-                mobileImage="/assets/img/hero/1.png"
+                desktopImage="/assets/img/hero/1.webp"
+                mobileImage="/assets/img/hero/1.webp"
                 shapeImage="/assets/img/hero/1/shape.svg"
                 title='International Tour Package'
                 subtitle=""
@@ -50,12 +50,12 @@ export function InternationalTourPackageList({ initialData }) {
                             <div className="absolute -right-3 -top-3 hidden h-full w-full rounded-3xl border-2 border-[#eb6605]/40 lg:block" />
                             <div className="relative overflow-hidden rounded-3xl shadow-2xl">
                                 <img
-                                    src="/assets/img/hero/1.png"
+                                    src="/assets/img/hero/1.webp"
                                     alt="International Tour Package"
                                     className="hidden h-[420px] w-full object-cover md:block"
                                 />
                                 <img
-                                    src="/assets/img/hero/1.png"
+                                    src="/assets/img/hero/1.webp"
                                     alt="International Tour Package"
                                     className="h-64 w-full object-cover md:hidden"
                                 />
@@ -90,8 +90,9 @@ export function InternationalTourPackageList({ initialData }) {
                                                 src={tour.image ?? "/assets/modern-img/varanasi-sarnath.jpg"}
                                                 alt={tour.title}
                                                 className="img-ratio"
-                                                width={200}
-                                                height={200}
+                                                width={560}
+                                                height={400}
+                                                sizes="(max-width: 639px) 300px, (max-width: 1023px) 45vw, 280px"
                                             />
                                         </div>
 
@@ -108,7 +109,7 @@ export function InternationalTourPackageList({ initialData }) {
                                                         {tour.title}
                                                     </h2>                                                    
                                                     <p className='relative z-10! line-clamp-4 group-hover:text-white! transition-colors'>
-                                                        {tour.description}
+                                                        {tour.text}
                                                     </p>
                                                 </div>
                                             </div>

@@ -51,8 +51,8 @@ export default function AboutUsPage() {
     return (
         <>
             {/* <BreadcrumbHeader
-                desktopImage="/assets/img/pageHeader/1.jpg"
-                mobileImage="/assets/img/pageHeader/1.jpg"
+                desktopImage="/assets/img/pageHeader/1.webp"
+                mobileImage="/assets/img/pageHeader/1.webp"
                 shapeImage="/assets/img/hero/1/shape.svg"
                 title="About Us"
                 subtitle=""
@@ -89,12 +89,12 @@ export default function AboutUsPage() {
                             <div className="absolute -right-3 -top-3 hidden h-full w-full rounded-3xl border-2 border-[#eb6605]/40 lg:block" />
                             <div className="relative overflow-hidden rounded-3xl shadow-2xl">
                                 <img
-                                    src="/assets/img/pageHeader/1.jpg"
+                                    src="/assets/img/pageHeader/1.webp"
                                     alt="About Us"
                                     className="hidden h-[420px] w-full object-cover md:block"
                                 />
                                 <img
-                                    src="/assets/img/pageHeader/1.jpg"
+                                    src="/assets/img/pageHeader/1.webp"
                                     alt="About Us"
                                     className="h-64 w-full object-cover md:hidden"
                                 />
@@ -158,7 +158,7 @@ export default function AboutUsPage() {
                                 <div className="image_block_one">
                                     <div className="image-box">
                                         <figure className="image">
-                                            <img src="/assets/modern-img/about-1.jpg" alt="about" />
+                                            <img src="/assets/modern-img/about-1.webp" alt="about" />
                                         </figure>
                                     </div>
                                 </div>

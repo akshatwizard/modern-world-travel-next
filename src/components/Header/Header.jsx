@@ -1,8 +1,11 @@
 'use client';
-import React, { useEffect, useState } from 'react'
-import Link from 'next/link';
+import React, { useEffect } from 'react'
+import HoverLink from '../ui/HoverLink';
 import { usePathname } from 'next/navigation';
-import { HomeAbout } from '../HomeAbout/HomeAbout';
+import dynamic from 'next/dynamic';
+
+// Only the home page needs this part, so other pages do not download it.
+const HomeAbout = dynamic(() => import('../HomeAbout/HomeAbout').then((module) => module.HomeAbout));
 export function Header({ menuList }) {
     const pathname = usePathname();
     useEffect(() => {
@@ -11,6 +14,7 @@ export function Header({ menuList }) {
         menuEvents()
         menuListBindEvents()
         menuCloseOnLinkClick()
+        loadMenuAnimation()
     }, [menuList]);
     const isLoading = !menuList || menuList.length === 0;
     return (
@@ -29,37 +33,37 @@ export function Header({ menuList }) {
                 <header className="header -type-3 -page-5 js-header">
                     <div className="header__container container">
                         <div className="header__logo">
-                            <Link href="/" className="header-logo-btn">
-                                <img src="/assets/modern-img/logo-new.jpg" alt="logo icon" />
-                            </Link>
+                            <HoverLink href="/" className="header-logo-btn">
+                                <img src="/assets/modern-img/logo-mwt.webp" alt="Modern World Travel" width={124} height={124} />
+                            </HoverLink>
                             <div className="xl:d-none ml-30 desktop-head-nav">
                                 <div className="desktopNav">
                                     <div className="desktopNav__item">
-                                        <Link className="desktopNav__item_a" href="/">Home</Link>
+                                        <HoverLink className="desktopNav__item_a" href="/">Home</HoverLink>
                                     </div>
                                     <div className="desktopNav__item">
-                                        <Link className="desktopNav__item_a" href="/about-us">About Us</Link>
+                                        <HoverLink className="desktopNav__item_a" href="/about-us">About Us</HoverLink>
                                     </div>
                                     {
                                         isLoading &&
                                         <>
                                             <div className="desktopNav__item">
-                                                <Link className="desktopNav__item_a" href="/">
+                                                <HoverLink className="desktopNav__item_a" href="/">
                                                     Destination
                                                     <i className="icon-chevron-down" />
-                                                </Link>
+                                                </HoverLink>
                                             </div>
                                             <div className="desktopNav__item">
-                                                <Link className="desktopNav__item_a" href="/">
+                                                <HoverLink className="desktopNav__item_a" href="/">
                                                     Experience
                                                     <i className="icon-chevron-down" />
-                                                </Link>
+                                                </HoverLink>
                                             </div>
                                             <div className="desktopNav__item">
-                                                <Link className="desktopNav__item_a" href="/">
+                                                <HoverLink className="desktopNav__item_a" href="/">
                                                     Package
                                                     <i className="icon-chevron-down" />
-                                                </Link>
+                                                </HoverLink>
                                             </div>
                                         </>
                                     }
@@ -67,10 +71,10 @@ export function Header({ menuList }) {
                                         menuList &&
                                         menuList.map((menu) => (
                                             <div className="desktopNav__item" key={menu.title}>
-                                                <Link href="#" className="desktopNav__item_a">
+                                                <HoverLink href="#" className="desktopNav__item_a">
                                                     {menu.title}
                                                     <i className="icon-chevron-down" />
-                                                </Link>
+                                                </HoverLink>
                                                 {menu.sections && menu.sections.length > 0 && (
                                                     <>
                                                         <div className="desktopNavMega">
@@ -90,7 +94,7 @@ export function Header({ menuList }) {
                                                                                                 className="desktopNavMega-list__link"
                                                                                                 key={idx}
                                                                                             >
-                                                                                                <Link
+                                                                                                <HoverLink
                                                                                                     href={`${section.title === "Favourite Cities" ? "/city" : menu.title === "Packages" ? "/tour-package" : menu.title === "Experience" ? "/experience" : "/tours-location"}/${item.url}`}
                                                                                                     className='dropdown-link-a'>
                                                                                                     {item.name}
@@ -103,7 +107,7 @@ export function Header({ menuList }) {
                                                                                                                                                                                     </>
                                                                                                                                                                                 )
                                                                                                     }
-                                                                                                </Link>
+                                                                                                </HoverLink>
 
                                                                                             </div>
                                                                                         ))}
@@ -121,10 +125,10 @@ export function Header({ menuList }) {
                                     }
 
                                     <div className="desktopNav__item">
-                                        <Link href="/blog" className="desktopNav__item_a">Blog</Link>
+                                        <HoverLink href="/blog" className="desktopNav__item_a">Blog</HoverLink>
                                     </div>
                                     <div className="desktopNav__item">
-                                        <Link href="/contact-us" className="desktopNav__item_a">Contact Us</Link>
+                                        <HoverLink href="/contact-us" className="desktopNav__item_a">Contact Us</HoverLink>
                                     </div>
                                 </div>
                             </div>
@@ -149,10 +153,10 @@ export function Header({ menuList }) {
                         <div className="menu__content">
                             <ul className="menuNav js-navList">
                                 <li className="menuNav__item">
-                                    <Link href="/">Home</Link>
+                                    <HoverLink href="/">Home</HoverLink>
                                 </li>
                                 <li className="menuNav__item">
-                                    <Link href="/about-us">About Us</Link>
+                                    <HoverLink href="/about-us">About Us</HoverLink>
                                 </li>
                                 {!isLoading && menuList && menuList.map((menu, menuIndex) => (
                                     <li className={`menuNav__item ${menu.sections && menu.sections.length > 0 ? '-has-submenu js-has-submenu' : ''}`} key={menuIndex}>
@@ -174,7 +178,7 @@ export function Header({ menuList }) {
                                                             </li>
                                                             {section.items && section.items.map((item, itemIndex) => (
                                                                 <li className="submenu__item" key={`${sectionIndex}-${itemIndex}`}>
-                                                                    <Link href=
+                                                                    <HoverLink href=
                                                                         {`${section.title === "Favourite Cities" ? "/city" : menu.title === "Packages" ? "/tour-package" : menu.title === "Experience" ? "/experience" : "/tours-location"}/${item.url}`}
                                                                     >
                                                                         {item.name}
@@ -184,7 +188,7 @@ export function Header({ menuList }) {
                                                                     <span className="span-text-s">{item.duration}</span>
                                                                 </>
                                                                 )} */}
-                                                                    </Link>
+                                                                    </HoverLink>
                                                                 </li>
                                                             ))}
                                                         </React.Fragment>
@@ -196,10 +200,10 @@ export function Header({ menuList }) {
                                     </li>
                                 ))}
                                 <li className="menuNav__item">
-                                    <Link href="/blog">Blog</Link>
+                                    <HoverLink href="/blog">Blog</HoverLink>
                                 </li>
                                 <li className="menuNav__item">
-                                    <Link href="/contact-us">Contact Us</Link>
+                                    <HoverLink href="/contact-us">Contact Us</HoverLink>
                                 </li>
                             </ul>
                         </div>
@@ -209,7 +213,7 @@ export function Header({ menuList }) {
                             <i className="icon-headphone text-50 text-[white]"></i>
                             <div className="text-20 lh-12 fw-500 mt-15">
                                 <div className='text-[white]'>Speak to our expert at</div>
-                                <div className="mt-6 text-[white]">1-800-453-6744</div>
+                                <div className="mt-6"><a style={{ color: "#fff" }} href="tel:+919839901531">+91 98399 01531</a></div>
                             </div>
 
                             <div className="d-flex items-center x-gap-10 pt-30">
@@ -260,6 +264,15 @@ function headerSticky1() {
         }
     })
 }
+
+/** The slide effect of the phone menu, fetched once the page is ready. Computers have no phone menu. */
+function loadMenuAnimation() {
+    if (window.gsap || window.matchMedia('(min-width: 1200px)').matches) return
+    const load = () => import('gsap').then(({ gsap }) => { window.gsap = gsap })
+    if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 })
+    else setTimeout(load, 2500)
+}
+
 let isMenuOpen = false
 let menuDeepLevel = 0
 let timeline
@@ -328,17 +341,6 @@ function menuListBindEvents() {
     const navList = document.querySelector('.js-navList');
     const navBtnListBack = document.querySelectorAll('.js-nav-list-back');
     if (!listItems.length) return;
-    if (window.gsap) {
-        timeline = window.gsap.timeline();
-    } else {
-        timeline = {
-            clear: () => { },
-            to: (targets, config) => {
-                if (config.onStart) config.onStart();
-                if (config.onComplete) setTimeout(config.onComplete, config.duration * 1000 || 0);
-            }
-        };
-    }
     navBtnListBack.forEach(el => {
         el.addEventListener('click', () => {
             const visibleList = navList.querySelector('ul.-is-active');
@@ -380,7 +382,8 @@ function menuListStepAnimate(hideList, showList, level, navBtnListBack) {
     showListItems = Array.from(showListItems);
     const showListLinks = showListItems.map(item => item.querySelector('li > a'));
 
-    timeline.clear();
+    if (window.gsap && !timeline) timeline = window.gsap.timeline();
+    timeline?.clear();
 
     if (!deepLevelCheck(level)) {
         if (window.gsap) {
@@ -426,6 +429,7 @@ function menuListStepAnimate(hideList, showList, level, navBtnListBack) {
     } else {
         showList.classList.add('-is-active');
         hideList.classList.remove('-is-active');
+        showListLinks.forEach((link) => { if (link) link.style.transform = 'translateY(0%)'; });
 
         if (deepLevelCheck(level)) {
             navBtnListBack.forEach(btn => {

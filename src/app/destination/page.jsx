@@ -8,8 +8,8 @@ export default function DestinationListPage() {
     return (
         <>
             {/* <BreadcrumbHeader
-                desktopImage="/assets/img/hero/1.png"
-                mobileImage="/assets/img/hero/1.png"
+                desktopImage="/assets/img/hero/1.webp"
+                mobileImage="/assets/img/hero/1.webp"
                 shapeImage="/assets/img/hero/1/shape.svg"
                 title="Destination"
                 subtitle=""
@@ -45,12 +45,12 @@ export default function DestinationListPage() {
                             <div className="absolute -right-3 -top-3 hidden h-full w-full rounded-3xl border-2 border-[#eb6605]/40 lg:block" />
                             <div className="relative overflow-hidden rounded-3xl shadow-2xl">
                                 <img
-                                    src="/assets/img/hero/1.png"
+                                    src="/assets/img/hero/1.webp"
                                     alt="Destination"
                                     className="hidden h-[420px] w-full object-cover md:block"
                                 />
                                 <img
-                                    src="/assets/img/hero/1.png"
+                                    src="/assets/img/hero/1.webp"
                                     alt="Destination"
                                     className="h-64 w-full object-cover md:hidden"
                                 />

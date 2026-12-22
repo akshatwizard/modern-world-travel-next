@@ -9,6 +9,17 @@ const nextConfig = {
       },
     ],
   },
+  async headers() {
+    // Files in /public are otherwise checked again on every page view. Styles
+    // carry a version (?v=) in layout.js: change it when a style file changes.
+    const keep = (days) => [{ key: "Cache-Control", value: `public, max-age=${days * 86400}, stale-while-revalidate=86400` }];
+    return [
+      { source: "/assets/fonts/:path*", headers: keep(365) },
+      { source: "/assets/css/:path*", headers: keep(30) },
+      { source: "/assets/modern-img/:path*", headers: keep(30) },
+      { source: "/assets/img/:path*", headers: keep(30) },
+    ];
+  },
   async redirects() {
     return [
       // SEO: permanent (308) redirects from the old, non-friendly slugs

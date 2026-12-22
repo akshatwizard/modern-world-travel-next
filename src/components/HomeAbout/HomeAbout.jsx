@@ -1,8 +1,9 @@
 'use client'
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
+import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Heading } from '../Heading/Heading';
-import Link from 'next/link';
+import HoverLink from "../ui/HoverLink";
 import {
     Carousel,
     CarouselContent,
@@ -16,15 +17,15 @@ export const HomeAbout = () => {
     const carouselRef = useRef(null);
     const carouselImages = [
         {
-            src: "/assets/modern-img/banner/International.jpg",
+            src: "/assets/modern-img/banner/International.webp",
             alt: "About Modern World Travel 1"
         },
         {
-            src: "/assets/modern-img/banner/banner.jpg",
+            src: "/assets/modern-img/banner/banner.webp",
             alt: "About Modern World Travel 2"
         },
         {
-            src: "/assets/modern-img/banner/Taz-Mahal.jpg",
+            src: "/assets/modern-img/banner/Taz-Mahal.webp",
             alt: "About Modern World Travel 3"
         }
     ];
@@ -51,12 +52,12 @@ export const HomeAbout = () => {
                                         </p>
                                     </div>
                                     <div className="mt-3 d-flex gap-3">
-                                        <Link href="/about-us" className="py-2! px-5! inline-block tracking-wide align-middle duration-500 text-base text-center bg-logo-color1 text-white rounded-md hover:!text-white text-[14px]!">
+                                        <HoverLink href="/about-us" className="py-2! px-5! inline-block tracking-wide align-middle duration-500 text-base text-center bg-logo-color1 text-white rounded-md hover:!text-white text-[14px]!">
                                             Read More 
-                                        </Link>
-                                        <Link href="/varanasi-airport-services" className="py-2! px-5! inline-block tracking-wide align-middle duration-500 text-base text-center bg-logo-color2 text-white rounded-md hover:!text-white text-[14px]!">
+                                        </HoverLink>
+                                        <HoverLink href="/varanasi-airport-services" className="py-2! px-5! inline-block tracking-wide align-middle duration-500 text-base text-center bg-logo-color2 text-white rounded-md hover:!text-white text-[14px]!">
                                             Varanasi Airport Services
-                                        </Link>
+                                        </HoverLink>
                                     </div>
                                 </div>
                             </div>    
@@ -81,8 +82,11 @@ export const HomeAbout = () => {
                                         <CarouselContent>
                                             {carouselImages.map((image, index) => (
                                                 <CarouselItem key={index}>
-                                                    <img
+                                                    <Image
                                                         src={image.src}
+                                                        width={1600} height={1067}
+                                                        sizes="(max-width: 767px) 92vw, 540px"
+                                                        {...(index === 0 ? { preload: true, fetchPriority: "high" } : { loading: "lazy" })}
                                                         className="w-full h-110 object-cover rounded-xl"
                                                         alt={image.alt}
                                                     />

@@ -143,6 +143,9 @@ export function Related({ related = {}, name = "", show = ["places", "cities", "
   );
 }
 
+/** The JPEG or PNG a WebP copy was made from ("photo.jpg.webp"). WhatsApp and some other apps cannot show WebP. */
+export const originalImage = (url) => String(url).replace(/\.(jpe?g|png)\.webp$/i, ".$1");
+
 /** Search and sharing details (WhatsApp, Facebook) for one page. */
 export function pageMetadata({ title, description, path, image, type = "website", created }) {
   return {
@@ -155,7 +158,7 @@ export function pageMetadata({ title, description, path, image, type = "website"
       url: path,
       siteName: "Modern World Travel",
       type,
-      ...(image ? { images: [image] } : {}),
+      ...(image ? { images: [originalImage(image)] } : {}),
       ...(type === "article" && created ? { publishedTime: new Date(created * 1000).toISOString() } : {}),
     },
   };

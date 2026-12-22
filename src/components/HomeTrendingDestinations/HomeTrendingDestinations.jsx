@@ -10,6 +10,7 @@ import {
     CarouselPrevious,
 } from "@/components/ui/carousel"
 import Autoplay from "embla-carousel-autoplay"
+import SmartImage from '../Media/SmartImage';
 import Spinner from '../Loader/spinner';
 export function HomeTrendingDestinations({ initialData }) {
 
@@ -61,8 +62,10 @@ export function HomeTrendingDestinations({ initialData }) {
                                     >
                                         <Link href={`/city/${destination.url}`} className="featureCard -type-2 -hover-image-scale block bg-white shadow rounded-xl">
                                             <div className="featureCard__image ratio ratio-19:22 rounded-xl -hover-image-scale__image">
-                                                <img
-                                                    src={destination.image ?? "/assets/modern-img/varanasi-sarnath.jpg"}
+                                                <SmartImage
+                                                    src={destination.image}
+                                                    width={380} height={440}
+                                                    sizes="(max-width: 639px) 46vw, (max-width: 767px) 31vw, (max-width: 1023px) 23vw, 185px"
                                                     alt={destination.name}
                                                     className="img-ratio rounded-xl"
                                                 />
