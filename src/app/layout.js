@@ -29,7 +29,7 @@ export default function RootLayout({ children }) {
         <link rel="preload" as="font" type="font/woff2" crossOrigin="" href="/assets/fonts/poppins/poppins-latin-400-normal.woff2" />
         <link rel="preload" as="font" type="font/woff2" crossOrigin="" href="/assets/fonts/p22-mackinac/P22Mackinac-Medium.woff2" />
         <link rel="stylesheet" href="/assets/css/vendors.css?v=1210202671613"/>
-        <link rel="stylesheet" href="/assets/css/main.css?v=20261223"/>
+        <link rel="stylesheet" href="/assets/css/main.css?v=20261223b"/>
       </head>
       <body>
           <Suspense>

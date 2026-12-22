@@ -15,6 +15,9 @@ export default function SmartImage({ src, alt = "", width = 700, height = 525, f
       alt={alt}
       width={width}
       height={height}
+      // Below the first screen: never ahead of the main picture and the text.
+      fetchPriority="low"
+      quality={62}
       onError={(event) => {
         const image = event.currentTarget;
         if (image.dataset.failed) return;

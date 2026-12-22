@@ -45,6 +45,7 @@ export const HomeTourPackage = ({ initialData }) => {
                             alt={item.name}
                             width={400}
                             height={300}
+                            fetchPriority="low"
                             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"             
                             />
                             {/* <div className="absolute inset-0 bg-linear-to-t from-black/40 to-black/30"></div> */}
