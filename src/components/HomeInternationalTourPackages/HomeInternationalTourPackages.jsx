@@ -1,4 +1,3 @@
-'use client';
 import React from 'react'
 import { Heading } from '../Heading/Heading';
 import Link from 'next/link';
@@ -8,7 +7,7 @@ export function HomeInternationalTourPackages({ initialData }) {
     return (
         <section className="layout-pt-xl layout-pb-xl international-tour-container relative bg-blue-40">
             <div className="sectionBg">
-                <img src="/assets/modern-img/international_bg.webp" alt="image" className="img-ratio"/>
+                <Image src="/assets/modern-img/international_bg.webp" alt="" width={971} height={546} sizes="100vw" className="img-ratio"/>
             </div>
             <div className="container">
                 <div className="row justify-between md:justify-center items-end y-gap-10 items-center">
@@ -39,8 +38,9 @@ export function HomeInternationalTourPackages({ initialData }) {
                                             src={tour.image ?? "/assets/modern-img/varanasi-sarnath.jpg"}
                                             alt={tour.title}
                                             className="img-ratio"
-                                            width={200}
-                                            height={200}
+                                            width={560}
+                                            height={400}
+                                            sizes="(max-width: 639px) 300px, (max-width: 1023px) 45vw, 280px"
                                         />
                                     </div>
                                 </div>                                

@@ -10,6 +10,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel"
+import SmartVideo from '../Media/SmartVideo'
 import { Heading } from '../Heading/Heading'
 import { ChevronLeft, ChevronRight, Play } from 'lucide-react'
 export const HomePortraitVideo = ({ initialData, sectionInfo }) => {
@@ -80,18 +81,12 @@ export const HomePortraitVideo = ({ initialData, sectionInfo }) => {
                     className="pl-3 lg:pl-4 basis-1/2 md:basis-1/4">
                     <div className="group relative overflow-hidden rounded-2xl shadow-lg mb-3">
                       <div className="relative aspect-[9/16] overflow-hidden rounded-2xl">
-                        <video
+                        <SmartVideo
                           className="w-full h-full object-cover transition-transform duration-700"
-                          autoPlay
-                          muted
-                          playsInline
-                          preload="none"
+                          src={item.videoUrl}
                           controls
                           controlsList="nodownload"
-                        >
-                          <source src={item.videoUrl} type="video/mp4" />
-                          Your browser does not support the video tag.
-                        </video>
+                        />
                       </div>
                     </div>
                     <div className="text-center px-2">

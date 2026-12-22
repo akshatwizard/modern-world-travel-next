@@ -1,7 +1,7 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from 'react-icons/fa';
-import Link from 'next/link';
+import HoverLink from '../ui/HoverLink';
 export function Footer({ initialData }) {
     const destinations = Array.isArray(initialData)
     ? initialData.slice(0, 6)
@@ -51,7 +51,7 @@ export function Footer({ initialData }) {
                                 <div className="y-gap-10 mt-20 footer-mt">
                                     <div className="footer-logo">
                                         <a>
-                                            <img src="/assets/modern-img/logo-new.jpg" className="w-1/4" />
+                                            <img src="/assets/modern-img/logo-mwt.webp" className="w-1/4" alt="Modern World Travel" width={124} height={124} loading="lazy" />
                                         </a>
                                     </div>
                                     <p>
@@ -62,34 +62,34 @@ export function Footer({ initialData }) {
                             <div className="col-lg-auto col-6">
                                 <h4 className="text-20 md:text-18 fw-500">Modern World Travel</h4>
                                 <div className="y-gap-10 mt-20">
-                                    <Link className="d-block fw-500" href="/about-us">
+                                    <HoverLink className="d-block fw-500" href="/about-us">
                                         About Us
-                                    </Link>
+                                    </HoverLink>
                                     
-                                    <Link className="d-block fw-500" href="/international-tour-package">
+                                    <HoverLink className="d-block fw-500" href="/international-tour-package">
                                         International Tour Packages
-                                    </Link>
-                                    {/* <Link className="d-block fw-500" href="#">
+                                    </HoverLink>
+                                    {/* <HoverLink className="d-block fw-500" href="#">
                                         Tour Packages in Varanasi
-                                    </Link> */}
-                                    <Link className="d-block fw-500" href="/blog">
+                                    </HoverLink> */}
+                                    <HoverLink className="d-block fw-500" href="/blog">
                                         Blog
-                                    </Link>
-                                    <Link className="d-block fw-500" href="/contact-us">
+                                    </HoverLink>
+                                    <HoverLink className="d-block fw-500" href="/contact-us">
                                         Contact Us
-                                    </Link>
+                                    </HoverLink>
                                 </div>
                             </div>
                             <div className="col-lg-auto col-6">
                                 <h4 className="text-20 fw-500 md:text-18">Top Destination</h4>
                                 <div className="y-gap-10 mt-20">
                                     {destinations.map((item) => (
-                                        <Link
+                                        <HoverLink
                                             key={item.nid}
                                             href={`/city/${item.url}`}
                                             className="d-block fw-500"                                        >
                                             {item.name}
-                                        </Link>
+                                        </HoverLink>
                                     ))}
                                 </div>
                             </div>

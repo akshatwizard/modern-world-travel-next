@@ -1,5 +1,5 @@
 'use client'
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import Link from 'next/link';
 import {
     Carousel,
@@ -11,35 +11,12 @@ import {
 import Autoplay from "embla-carousel-autoplay"
 import { Heading } from '../Heading/Heading';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import '@fancyapps/ui/dist/fancybox/fancybox.css';
-import { Fancybox } from '@fancyapps/ui';
+import SmartImage from '../Media/SmartImage';
+import { useLightbox, VIEWER_OPTIONS } from '../Media/useLightbox';
 export const HomeLandscapeImage = ({ initialData, sectionInfo }) => {
     const carouselRef = useRef(null);
-    useEffect(() => {
-        Fancybox.bind("[data-fancybox]", {
-            Thumbs: {
-                autoStart: true,
-            },
-            Toolbar: {
-                display: {
-                    left: ["infobar"],
-                    middle: [
-                        "zoomIn",
-                        "zoomOut",
-                        "toggle1to1",
-                        "rotateCCW",
-                        "rotateCW",
-                        "flipX",
-                        "flipY"
-                    ],
-                    right: ["slideshow", "fullscreen", "close"],
-                },
-            },
-        });
-        return () => {
-            Fancybox.destroy();
-        };
-    }, []);
+    const sectionRef = useRef(null);
+    useLightbox(sectionRef, VIEWER_OPTIONS);
 
     const isLoading = !initialData;
 
@@ -83,7 +60,7 @@ export const HomeLandscapeImage = ({ initialData, sectionInfo }) => {
 
     if (landscapeImages.length > 0) {
         return (
-            <section className="relative layout-pt-xl layout-pb-x home-landscape-img-se h-landscape-image-section">
+            <section ref={sectionRef} className="relative layout-pt-xl layout-pb-x home-landscape-img-se h-landscape-image-section">
                 <div className="container relative">
                     <div className="row justify-center text-center">
                         <div className="col-auto">
@@ -131,15 +108,12 @@ export const HomeLandscapeImage = ({ initialData, sectionInfo }) => {
                                                             rel="noopener noreferrer"
                                                             className="block w-full h-full relative"
                                                         >
-                                                            <img
+                                                            <SmartImage
                                                                 src={item.image}
                                                                 alt={item.title || `Image ${item.id}`}
                                                                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                                                                loading="lazy"
-                                                                onError={(e) => {
-                                                                    console.error('Image failed to load:', item.image);
-                                                                    e.target.src = '/assets/modern-img/varanasi-sarnath.jpg';
-                                                                }}
+                                                            width={700} height={525}
+                                                            sizes="(max-width: 767px) 46vw, 270px"
                                                             />
                                                             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                                                         </a>
@@ -150,15 +124,12 @@ export const HomeLandscapeImage = ({ initialData, sectionInfo }) => {
                                                             data-caption={item.title || `Image ${item.id}`}
                                                             className="block w-full h-full relative"
                                                         >
-                                                            <img
+                                                            <SmartImage
                                                                 src={item.image}
                                                                 alt={item.title || `Image ${item.id}`}
                                                                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                                                                loading="lazy"
-                                                                onError={(e) => {
-                                                                    console.error('Image failed to load:', item.image);
-                                                                    e.target.src = '/assets/modern-img/varanasi-sarnath.jpg';
-                                                                }}
+                                                            width={700} height={525}
+                                                            sizes="(max-width: 767px) 46vw, 270px"
                                                             />
                                                         </a>
                                                     )}

@@ -1,6 +1,7 @@
 import React from 'react'
 import { Heading } from '../Heading/Heading';
 import Link from 'next/link';
+import HoverLink from '../ui/HoverLink';
 export const HomeWhyChoose = () => {
     return (
         <section className="chooseus-section pt_100 pb_100">
@@ -10,7 +11,6 @@ export const HomeWhyChoose = () => {
                         <div className="content_block_one">
                             <div className="content-box mr_30">
                                 <div className="sec-title mb-3">
-                                    <h2></h2>
                                     <Heading
                                         level={2}
                                         text="Why Choose the Best Travel Agency in Varanasi ?"
@@ -51,11 +51,11 @@ export const HomeWhyChoose = () => {
                                     </li>
                                 </ul>
                                 <div className="mt-4">
-                                    <Link 
+                                    <HoverLink 
                                         href="/about-us" 
                                         className="py-2! px-5! inline-block tracking-wide align-middle duration-500 text-base text-center bg-logo-color1 text-white rounded-md hover:!text-white">
                                         About Us
-                                    </Link>
+                                    </HoverLink>
                                 </div>
                             </div>
                         </div>
@@ -66,7 +66,7 @@ export const HomeWhyChoose = () => {
                 <div
                     className="bg-layer"
                     style={{
-                        backgroundImage: "url(/assets/modern-img/chooseus-bg.jpg)"
+                        backgroundImage: "url(/assets/modern-img/chooseus-bg.webp)"
                     }}
                 />
                 <div className="content_block_two">

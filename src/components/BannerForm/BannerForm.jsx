@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { format } from 'date-fns';
 import { isEmail, isPhone } from "@/lib/contact-fields";
 import { toast, Toaster } from 'react-hot-toast';
@@ -10,19 +10,20 @@ import {
     MapPin,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Calendar } from '@/components/ui/calendar';
+import dynamic from 'next/dynamic';
 import {
     Popover,
     PopoverContent,
     PopoverTrigger,
 } from '@/components/ui/popover';
 
-export const BannerForm = () => {
-    const [isClient, setIsClient] = useState(false);
-    useEffect(() => {
-        setIsClient(true);
-    }, []);
+// The calendar is only needed once a visitor opens it.
+const Calendar = dynamic(() => import('@/components/ui/calendar').then((module) => module.Calendar), {
+    ssr: false,
+    loading: () => <div style={{ width: 250, height: 300 }} aria-busy="true" />,
+});
 
+export const BannerForm = () => {
     const [date, setDate] = useState(null);
     const [open, setOpen] = useState(false);
     const [loading, setLoading] = useState(false);
@@ -234,8 +235,7 @@ export const BannerForm = () => {
                                                         <CalendarIcon className="text-20" />
                                                     </div>
                                                     <div className="searchFormItem__content">
-                                                        {isClient && (
-                                                            <Popover open={open} onOpenChange={setOpen}>
+                                                        <Popover open={open} onOpenChange={setOpen}>
                                                                 <PopoverTrigger asChild>
                                                                     <Button
                                                                         variant="outline"
@@ -266,7 +266,6 @@ export const BannerForm = () => {
                                                                     />
                                                                 </PopoverContent>
                                                             </Popover>
-                                                        )}
                                                     </div>
                                                 </div>
                                                 {/* {errors.date && (

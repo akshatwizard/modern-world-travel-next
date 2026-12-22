@@ -9,6 +9,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel"
+import SmartVideo from '../Media/SmartVideo'
 import { Heading } from '../Heading/Heading'
 import { ChevronLeft, ChevronRight, Play } from 'lucide-react'
 
@@ -84,22 +85,13 @@ export const HomeLandscapeVideo = ({ initialData, sectionInfo }) => {
                     <div className="group">
                       <div className="relative overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 mb-3">
                         <div className="relative h-56 md:h-64 overflow-hidden rounded-2xl bg-black">
-                          <video
+                          <SmartVideo
                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                            preload="none"
-                            controls
-                            controlsList="nodownload"
-                            onError={(e) => {
-                              console.error('Video failed to load:', item.videoUrl);
-                            }}
-                          >
-                            <source src={item.videoUrl} type="video/mp4" />
-                            Your browser does not support the video tag.
-                          </video>
+                          src={item.videoUrl}
+                          loop
+                          controls
+                          controlsList="nodownload"
+                        />
                         </div>
                       </div>
                       <div className="text-center px-2">

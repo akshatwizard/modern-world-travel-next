@@ -3,6 +3,7 @@ export const revalidate = 300;
 import { drupalGet, rethrowIfDrupalDown } from "@/lib/drupal";
 import React from 'react';
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || '';
+import { summary } from '@/lib/content';
 import { InternationalTourPackageList } from './InternationalTourPackageList';
 async function getInternationalPackages() {
     try {
@@ -70,7 +71,7 @@ export default async function Page() {
 
     return (
         <InternationalTourPackageList
-            initialData={apiData.data || []}
+            initialData={(apiData.data || []).map(({ description, ...tour }) => ({ ...tour, text: summary(description, 260) }))}
         />
     );
 }

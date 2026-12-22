@@ -1,5 +1,5 @@
 'use client'
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import Link from 'next/link';
 import {
     Carousel,
@@ -11,37 +11,13 @@ import {
 import Autoplay from "embla-carousel-autoplay"
 import { Heading } from '../Heading/Heading';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import '@fancyapps/ui/dist/fancybox/fancybox.css';
-import { Fancybox } from '@fancyapps/ui';
+import SmartImage from '../Media/SmartImage';
+import { useLightbox, VIEWER_OPTIONS } from '../Media/useLightbox';
 
 export const HomePortraitImage = ({ initialData, sectionInfo }) => {
     const carouselRef = useRef(null);
-    useEffect(() => {
-        Fancybox.bind("[data-fancybox]", {
-            Thumbs: {
-                autoStart: true,
-            },
-            Toolbar: {
-                display: {
-                    left: ["infobar"],
-                    middle: [
-                        "zoomIn",
-                        "zoomOut",
-                        "toggle1to1",
-                        "rotateCCW",
-                        "rotateCW",
-                        "flipX",
-                        "flipY"
-                    ],
-                    right: ["slideshow", "fullscreen", "close"],
-                },
-            },
-        });
-
-        return () => {
-            Fancybox.destroy();
-        };
-    }, []);
+    const sectionRef = useRef(null);
+    useLightbox(sectionRef, VIEWER_OPTIONS);
 
     const portraitImages = initialData && Array.isArray(initialData) && initialData.length > 0
         ? initialData.map(item => ({
@@ -72,7 +48,7 @@ export const HomePortraitImage = ({ initialData, sectionInfo }) => {
     }
 
     return (
-        <section className="relative layout-pt-xl layout-pb-xl bg-gradient-to-b from-gray-50 to-white home-landscape-img-se h-portait-image-section">
+        <section className="relative layout-pt-xl layout-pb-xl bg-gradient-to-b from-gray-50 to-white home-landscape-img-se h-portait-image-section" ref={sectionRef}>
             <div className="container relative">
                 <div className="row justify-center text-center">
                     <div className="col-auto">
@@ -120,15 +96,12 @@ export const HomePortraitImage = ({ initialData, sectionInfo }) => {
                                                         rel="noopener noreferrer"
                                                         className="block w-full h-full"
                                                     >
-                                                        <img
+                                                        <SmartImage
                                                             src={item.image}
                                                             alt={item.title || `Portrait ${index + 1}`}
                                                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                                                            loading="lazy"
-                                                            onError={(e) => {
-                                                                console.error('Portrait image failed to load:', item.image);
-                                                                e.target.src = '/assets/modern-img/varanasi-sarnath.jpg';
-                                                            }}
+                                                            width={700} height={933}
+                                                            sizes="(max-width: 767px) 46vw, 270px"
                                                         />
                                                     </a>
                                                 ) : (
@@ -138,15 +111,12 @@ export const HomePortraitImage = ({ initialData, sectionInfo }) => {
                                                         data-caption={item.title || `Portrait ${index + 1}`}
                                                         className="block w-full h-full"
                                                     >
-                                                        <img
+                                                        <SmartImage
                                                             src={item.image}
                                                             alt={item.title || `Portrait ${index + 1}`}
                                                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                                                            loading="lazy"
-                                                            onError={(e) => {
-                                                                console.error('Portrait image failed to load:', item.image);
-                                                                e.target.src = '/assets/modern-img/varanasi-sarnath.jpg';
-                                                            }}
+                                                            width={700} height={933}
+                                                            sizes="(max-width: 767px) 46vw, 270px"
                                                         />
                                                     </a>
                                                 )}

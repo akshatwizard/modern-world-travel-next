@@ -38,6 +38,14 @@
 .heroGrid { display: grid; gap: 28px; padding-block: 28px 32px; }
 .heroText { display: flex; flex-direction: column; justify-content: center; gap: 16px; min-width: 0; }
 .crumbs { font-size: 14px; line-height: 1.5; color: var(--muted); }
+/* The logo hangs 65px below the menu bar. On phones the breadcrumb sits
+   beside it; on wider screens the text starts under it. */
+@media (max-width: 767px) {
+  .crumbs { margin-left: 140px; min-height: 42px; }
+}
+@media (min-width: 768px) {
+  .heroText { padding-top: 44px; }
+}
 .crumbs a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
 .page h1.title {
   font-family: var(--display);
@@ -180,6 +188,7 @@
 
 .listHead { display: flex; flex-direction: column; gap: 12px; padding-block: 28px 32px; }
 .listHead .lead { max-width: 64ch; }
+@media (min-width: 768px) { .listHead { padding-top: 66px; } }
 .listBody { display: flex; flex-direction: column; gap: 28px; padding-block: 28px 64px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips button { min-height: 44px; padding: 0 16px; border: 1px solid #a9b7c6; border-radius: 8px; background: #fff; font-size: 15px; font-weight: 600; color: var(--blue); cursor: pointer; }
@@ -224,7 +233,7 @@
   .bar { display: none; }
 }
 @media (min-width: 992px) {
-  .listHead { padding-block: 40px 44px; }
+  .listHead { padding-block: 66px 44px; }
   .guides { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* The newest guide leads, across the full width. */
   .guides[data-lead] > :first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
