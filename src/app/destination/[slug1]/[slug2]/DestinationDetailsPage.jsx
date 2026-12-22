@@ -54,6 +54,7 @@ export default function DestinationDetailsPage({ initialData }) {
                             <div className="relative overflow-hidden rounded-3xl shadow-2xl">
                                 <div className="relative aspect-video w-full">
                                     <HeroImage
+                                        label={initialData?.title}
                                         desktop={initialData?.desktop_banner_image}
                                         mobile={initialData?.mobile_banner_image}
                                         alt={initialData?.desktop_banner_alt || initialData?.title || "Banner"}

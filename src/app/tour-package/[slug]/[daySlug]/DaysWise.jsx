@@ -57,12 +57,14 @@ export default function DaysWise({ day, itinerary, slug, allDays }) {
                                     <div className={`relative w-full ${day.day_image?.url ? "aspect-[3/2]" : "h-64 md:h-[420px]"}`}>
                                         {day.day_image?.url ? (
                                             <HeroImage
+                                                label={itinerary.title}
                                                 desktop={day.day_image.url}
                                                 mobile={day.day_image.url}
                                                 alt={day.day_image.alt || day.day_title || "Day picture"}
                                             />
                                         ) : (
                                             <HeroImage
+                                                label={itinerary.title}
                                                 desktop={itinerary.desktop_banner_image}
                                                 mobile={itinerary.mobile_banner_image}
                                                 alt={itinerary.desktop_banner_alt || itinerary.title || "Tour banner"}

@@ -98,6 +98,7 @@ export default function CityPage({ initialData }) {
                             <div className="relative overflow-hidden rounded-3xl shadow-2xl">
                                 <div className="relative h-64 w-full md:h-[420px]">
                                     <HeroImage
+                                        label={city.title}
                                         desktop={city.desktop_banner_image}
                                         mobile={city.mobile_banner_image}
                                         alt={city.desktop_banner_alt || city.title || "City banner"}
