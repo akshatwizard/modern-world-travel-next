@@ -1,3 +1,4 @@
+import { Related } from "@/components/TravelPage/Article";
 import {
   Content, Gallery, LinkRows, QuoteButton, Rich, Section, Split, TravelPage,
 } from "@/components/TravelPage/TravelPage";
@@ -86,6 +87,7 @@ export default function DestinationDetailsPage({ initialData: data, slug2 }) {
           <LinkRows items={tours.map((tour) => ({ href: `/tour-package/${tour.tour_page_url}`, title: plainText(tour.title), note: "See the tour" }))} />
         </Section>
       )}
+      <Related related={data.related} show={["guides", "experiences"]} />
       {gallery.length > 0 && <Section title="Photos"><Gallery images={gallery} /></Section>}
     </TravelPage>
   );

@@ -10,6 +10,7 @@ export async function generateStaticParams() {
 import React from 'react';
 import { redirect } from 'next/navigation';
 import BlogDetailsPage from './BlogDetailsPage';
+import { pageMetadata } from '@/components/TravelPage/Article';
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || '';
 
 async function getBlogDetails(slug) {
@@ -37,19 +38,14 @@ export async function generateMetadata({ params }) {
             };
         }
         const blog = response.data;
-        return {
-            title:
-                blog.meta_title ||
-                blog.title ||
-                'Blog - Modern World Travel | Latest Travel Insights and Stories',
-
-            description:
-                blog.meta_description ||
-                'Explore the Modern World Travel Blog for the latest travel insights, tips, and stories. Stay updated on domestic and international travel trends, destination guides, and expert advice.',
-            alternates: {
-                canonical: `${baseUrl}/blog/${slug}`,
-            },
-        };
+        return pageMetadata({
+            title: blog.meta_title || blog.title || 'Modern World Travel Blog',
+            description: blog.meta_description || 'Travel guides, timings and tips from Modern World Travel.',
+            path: `/blog/${slug}`,
+            image: blog.main_image || blog.desktop_banner_image,
+            type: "article",
+            created: blog.created,
+        });
 
     } catch (error) {
         rethrowIfDrupalDown(error);

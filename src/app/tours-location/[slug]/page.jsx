@@ -9,6 +9,9 @@ export async function generateStaticParams() {
 import { redirect } from "next/navigation";
 import React from 'react';
 import TourLocationPage from './TourLocationPage';
+import { pageMetadata } from '@/components/TravelPage/Article';
+import { collectionTitle } from '@/lib/collection';
+import { summary } from '@/lib/content';
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || '';
 async function getTourLocationDetails(slug) {
     try {
@@ -33,18 +36,14 @@ export async function generateMetadata({ params }) {
                 },
             };
         }
-        return {
-            title:
-                data.meta_title ||
-                `${data.title || "Tour Location"} - Modern World Travel`,
-
-            description:
-                data.meta_description ||
-                `Explore ${data.title || "this tour location"} with Modern World Travel`,
-            alternates: {
-                canonical: `${baseUrl}/tours-location/${slug}`,
-            },
-        };
+        const title = collectionTitle(data.title);
+        return pageMetadata({
+            // An older title repeats itself: "Pind Daan Yatra Packages Tour Packages".
+            title: /(tour )?packages tour packages|tourism tour packages/i.test(data.meta_title || "") || !data.meta_title ? `${title} | Modern World Travel` : data.meta_title,
+            description: data.meta_description && !/ \| /.test(data.meta_description) ? data.meta_description : summary(data.tour_category_des, 155),
+            path: `/tours-location/${slug}`,
+            image: data.desktop_banner_image || data.image,
+        });
 
     } catch (error) {
         rethrowIfDrupalDown(error);

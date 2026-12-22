@@ -1,202 +1,47 @@
-'use client';
-import React from 'react'
-import BreadcrumbHeader from '@/components/BreadcrumbHeader/BreadcrumbHeader';
-import { Heading } from '@/components/Heading/Heading';
-import { Leaf, Star, Droplet, Flame, MapPin, Compass, Circle, Globe,ChevronLeft } from 'lucide-react';
-import '@fancyapps/ui/dist/fancybox/fancybox.css';
-import Link from 'next/link';
-import { Fancybox } from '@fancyapps/ui';
-import { useEffect } from 'react';
-export default function experienceDetailsPage({ initialData }) {
-    if (!initialData) return null;
-    useEffect(() => {
-        Fancybox.bind('[data-fancybox="experience-gallery"]', {
-            Thumbs: false,
-            Toolbar: true,
-        });
+import { ArticleBody, articleData, JsonLd, Related, TourList } from "@/components/TravelPage/Article";
+import { Gallery, PHONE, PHONE_LINK, PlainButton, QuoteButton, Section, TravelPage } from "@/components/TravelPage/TravelPage";
+import { article, placeLinks } from "@/lib/article";
+import { plainText, takeLead } from "@/lib/content";
 
-        return () => {
-            Fancybox.destroy();
-        };
-    }, []);
-    return (
-        <>
-            {/* <BreadcrumbHeader
-                desktopImage={initialData?.desktop_banner_image || "/assets/img/hero/1.png"}
-                mobileImage={initialData?.mobile_banner_image || "/assets/img/hero/1.png"}
-                shapeImage="/assets/img/hero/1/shape.svg"
-                title={initialData?.title}
-                subtitle=""
-            /> */}
-            <section className="bg-gradient-to-br from-orange-50 via-white to-blue-50">
-                <div className="container mx-auto tw:px-2 tw:py-20">
-                    <div className="grid items-center gap-2 lg:grid-cols-2 lg:gap-14">
-                        <div className="order-1">
-                            <h1 className="mb-2 md:tw-mb-4 font-bold leading-tight text-[#004d91] text-25 md:text-18">
-                                {initialData?.title}
-                            </h1>
-                            <nav className="mb-6 hidden flex-wrap items-center gap-2 text-sm md:flex">
-                                <Link
-                                    href="/"
-                                    className="font-medium text-gray-500 transition-colors hover:text-[#eb6605]"
-                                >
-                                    Home
-                                </Link>
-                                <span className="text-gray-400">/</span>
-                                <span className="line-clamp-1 max-w-[300px] font-semibold text-[#004d91]">
-                                    {initialData?.title}
-                                </span>
-                            </nav>
-                            {/* <Link
-                                href="/"
-                                className="inline-flex items-center gap-2 text-sm font-medium text-[#004d91] transition-colors hover:text-[#eb6605]"
-                            >
-                                <ChevronLeft className="h-4 w-4" />
-                                Back to Home
-                            </Link> */}
-                        </div>
-                        <div className="relative order-2">
-                            <div className="absolute -right-3 -top-3 hidden h-full w-full rounded-3xl border-2 border-[#eb6605]/40 lg:block" />
-                            <div className="relative overflow-hidden rounded-3xl shadow-2xl">
-                                <img
-                                    src={initialData?.desktop_banner_image || "/assets/img/hero/1.png"}
-                                    alt={initialData?.title || "Banner"}
-                                    className="hidden h-[420px] w-full object-cover md:block"
-                                />
-                                <img
-                                    src={
-                                        initialData?.mobile_banner_image ||
-                                        initialData?.desktop_banner_image ||
-                                        "/assets/img/hero/1.png"
-                                    }
-                                    alt={initialData?.title || "Banner"}
-                                    className="h-64 w-full object-cover md:hidden"
-                                />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <div className="single-tour-section city_section">
-                <div className="container">
-                    <div className="row">
-                        <div className="col-lg-12">
-                            {/* <div className="sub-heading text-center">
-                                <Heading
-                                level={3}
-                                text={initialData?.title}
-                                className="text-26 text-white fw-500 mb-10"
-                                />
-                            </div> */}
-                            <div className="single-tour-inner blog-section experience-section">
-                                <div className="table-formatulli mt-0">
-                                    {initialData?.page_intro && (
-                                        <div
-                                            className="mb-20"
-                                            dangerouslySetInnerHTML={{
-                                                __html: initialData.page_intro
-                                            }}
-                                        />
-                                    )}
-                                </div>
-                                <div className="list-data exp-time-section">
-                                    <div className="row">
-                                        <div className="col-lg-12">
-                                            {initialData?.page_paragraph?.map((item, index) => {
-                                                const hasImage = item?.image && item.image !== '';
-                                                const imageOnRight = index % 2 === 0; 
-                                                return (
-                                                    <div className="padding-bottom" key={item.nid || index}>
-                                                        <div className="row align-items-center">
+export default function ExperienceDetailsPage({ initialData: data, slug }) {
+  const title = plainText(data.title);
+  const related = data.related || {};
+  const extra = (data.page_paragraph || []).map((part) => `<h2>${part.title}</h2>${part.content || ""}`).join("");
+  const content = article((data.page_intro || "") + extra, { links: placeLinks(related) });
+  // The first sentences become the line under the title, and are not repeated below it.
+  let lead = "";
+  const [first, ...others] = content.opening;
+  if (first?.kind === "html") {
+    const split = takeLead(first.html.replace(/<\/?a\b[^>]*>/g, ""), 320);
+    if (split.lead) {
+      lead = split.lead;
+      content.opening = [...(plainText(split.rest) ? [{ kind: "html", html: split.rest }] : []), ...others];
+    }
+  }
+  const tours = related.tours || [];
+  const gallery = (data.more_img || []).filter((image) => image.image).map((image) => ({ nid: image.nid, url: image.image, alt: image.alt || title }));
+  const image = data.desktop_banner_image;
 
-                                                            <div className="col-md-12">
-                                                                <div className="destination-time-title">
-                                                                    <h4 className="text-xl md:text-2xl font-semibold text-20 text-white fw-500 table-title">
-                                                                        {item.title}
-                                                                    </h4>
-                                                                </div>
-                                                            </div>
-                                                            {hasImage && !imageOnRight && (
-                                                                <div className="col-lg-5 d-flex align-items-center">
-                                                                    <div className="image paragra-img">
-                                                                        <figure className="feature-image1">
-                                                                            <img
-                                                                                className="rounded shadow-black"
-                                                                                src={item.image}
-                                                                                alt={item.title || ''}
-                                                                            />
-                                                                        </figure>
-                                                                    </div>
-                                                                </div>
-                                                            )}
-                                                            <div
-                                                                className={
-                                                                    hasImage
-                                                                        ? "col-lg-7 pagedata table-formatulli"
-                                                                        : "col-lg-12 pagedata table-formatulli"
-                                                                }
-                                                            >
-                                                                <div className='mb-10'
-                                                                    dangerouslySetInnerHTML={{
-                                                                        __html: item?.content || ''
-                                                                    }}
-                                                                />
-                                                            </div>
-                                                            {hasImage && imageOnRight && (
-                                                                <div className="col-lg-5 d-flex align-items-center">
-                                                                    <div className="image paragra-img">
-                                                                        <figure className="feature-image1">
-                                                                            <img
-                                                                                className="rounded shadow-black"
-                                                                                src={item.image}
-                                                                                alt={item.title || ''}
-                                                                            />
-                                                                        </figure>
-                                                                    </div>
-                                                                </div>
-                                                            )}
-
-                                                        </div>
-                                                    </div>
-                                                );
-                                            })}
-
-
-                                        </div>
-                                    </div>
-                                </div>
-                                {initialData?.more_img?.length > 0 && (
-                                    <div className="more-images-section mt-40">
-                                        <div className="row">
-                                            {initialData.more_img.map((img, i) => (
-                                                <div
-                                                    key={img.nid || i}
-                                                    className="col-lg-3 col-md-4 col-sm-6 mb-10 pr-2! pl-2!"
-                                                >
-                                                    <a
-                                                        href={img.image}
-                                                        data-fancybox="experience-gallery"
-                                                        className="d-block image"
-                                                    >
-                                                        <div className="image">
-                                                            <img
-                                                                src={img.image}
-                                                                alt=""
-                                                                className="img-fluid rounded shadow-black"
-                                                            />
-                                                        </div>
-                                                    </a>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </div>
-                                )}
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </>
-    )
+  return (
+    <TravelPage
+      crumbs={[{ name: "Home", href: "/" }]}
+      title={title}
+      lead={lead}
+      points={(data.key_highlights || []).map(plainText)}
+      actions={<><QuoteButton>Plan my trip</QuoteButton>{tours.length > 0 && <PlainButton href="#tours">See {tours.length === 1 ? "the tour" : "related tours"}</PlainButton>}</>}
+      photo={{ desktop: image, mobile: data.mobile_banner_image, alt: data.desktop_banner_alt || title, shape: "wide" }}
+      facts={[
+        { label: "Type", value: data.topic },
+        { label: "Reading time", value: `${content.minutes} min` },
+        { label: "Speak to an advisor", value: PHONE, href: PHONE_LINK },
+      ]}
+      enquiry={{ heading: "Plan this experience", about: title }}
+    >
+      <JsonLd data={articleData({ title, description: plainText(data.meta_description), image, path: `/experience/${slug}`, created: data.created})} />
+      <ArticleBody content={content} />
+      {tours.length > 0 && <Section id="tours" title="Tours for this experience"><TourList tours={tours} /></Section>}
+      {gallery.length > 0 && <Section title="Photos"><Gallery images={gallery} /></Section>}
+      <Related related={related} show={["places", "cities", "guides", "experiences"]} />
+    </TravelPage>
+  );
 }

@@ -9,6 +9,7 @@ export async function generateStaticParams() {
 import { redirect } from 'next/navigation';
 import React from 'react';
 import ExperienceDetailsPage from './ExperienceDetailsPage';
+import { pageMetadata } from '@/components/TravelPage/Article';
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || '';
 async function getExperienceDetails(slug) {
     try {
@@ -34,17 +35,14 @@ export async function generateMetadata({ params }) {
                 },
             };
         }
-        return {
-            title:
-                data.meta_title ||
-                `${data.title}`,
-            description:
-                data.meta_description ||
-                `Explore ${data.title || "this Experience"} with Modern World Travel`,
-                alternates: {
-                    canonical: `${baseUrl}/experience/${slug}`,
-                },
-        };
+        return pageMetadata({
+            title: data.meta_title || `${data.title} | Modern World Travel`,
+            description: data.meta_description || `Explore ${data.title || "this Experience"} with Modern World Travel`,
+            path: `/experience/${slug}`,
+            image: data.desktop_banner_image,
+            type: "article",
+            created: data.created,
+        });
     } catch (error) {
         rethrowIfDrupalDown(error);
         return {
