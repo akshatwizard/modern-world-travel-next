@@ -52,7 +52,7 @@ export default function DestinationDetailsPage({ initialData }) {
                         <div className="relative order-2">
                             <div className="absolute -right-3 -top-3 hidden h-full w-full rounded-3xl border-2 border-[#eb6605]/40 lg:block" />
                             <div className="relative overflow-hidden rounded-3xl shadow-2xl">
-                                <div className="relative h-64 w-full md:h-[420px]">
+                                <div className="relative aspect-video w-full">
                                     <HeroImage
                                         desktop={initialData?.desktop_banner_image}
                                         mobile={initialData?.mobile_banner_image}

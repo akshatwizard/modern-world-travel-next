@@ -54,7 +54,7 @@ export default function DaysWise({ day, itinerary, slug, allDays }) {
                             <div className="relative">
                                 <div className="absolute -right-3 -top-3 hidden h-full w-full rounded-3xl border-2 border-[#eb6605]/40 lg:block" />
                                 <div className="relative overflow-hidden rounded-3xl shadow-2xl">
-                                    <div className="relative h-64 w-full md:h-[420px]">
+                                    <div className={`relative w-full ${day.day_image?.url ? "aspect-[3/2]" : "h-64 md:h-[420px]"}`}>
                                         {day.day_image?.url ? (
                                             <HeroImage
                                                 desktop={day.day_image.url}
