@@ -1,3 +1,5 @@
+import { Related } from "@/components/TravelPage/Article";
+import { collectionName } from "@/lib/collection";
 import {
   Cards, Content, Days, Gallery, LinkRows, PHONE, PHONE_LINK, PlainButton, QuoteButton, Rich, RouteMap, Section, Split, TravelPage,
 } from "@/components/TravelPage/TravelPage";
@@ -22,10 +24,11 @@ export default function ItineraryOrTourPackagePage({ initialData, slug }) {
   const included = section(data.inclusions);
   const excluded = section(data.exclusions);
   const gallery = data.gallery_images || [];
+  const collection = data.related?.collections?.[0];
 
   return (
     <TravelPage
-      crumbs={[{ name: "Home", href: "/" }]}
+      crumbs={[{ name: "Home", href: "/" }, ...(collection ? [{ name: `${collectionName(collection.title)} tours`, href: `/tours-location/${collection.url}` }] : [])]}
       title={title}
       lead={split.lead}
       points={highlights.slice(0, 6)}
@@ -69,6 +72,7 @@ export default function ItineraryOrTourPackagePage({ initialData, slug }) {
               }))} />}
         </Section>
       )}
+      <Related related={data.related} show={["guides", "experiences"]} />
       {gallery.length > 0 && <Section title="Photos"><Gallery images={gallery} /></Section>}
     </TravelPage>
   );

@@ -110,8 +110,9 @@ export function summary(html, max = 230) {
  * cannot be split cleanly.
  */
 export function takeLead(html, max = 190) {
-  const lead = summary(html, max);
   const first = html.match(/^<p>([^<]*)<\/p>/);
+  // A short first paragraph is the intro on its own; the next one stays in the text.
+  const lead = summary(first && first[1].length > 60 ? first[0] : html, max);
   if (!lead || lead.endsWith("…") || !first) return { lead: "", rest: html };
   const text = squash(decode(first[1])).trim();
   if (!text.startsWith(lead)) return { lead: "", rest: html };

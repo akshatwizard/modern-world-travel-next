@@ -1,3 +1,4 @@
+import { Related } from "@/components/TravelPage/Article";
 import AirportServices from "@/components/TravelPage/AirportServices";
 import {
   Cards, Gallery, LinkRows, PHONE, PHONE_LINK, PlainButton, QuoteButton, Rich, Section, TravelPage,
@@ -49,6 +50,7 @@ export default function CityPage({ initialData }) {
         </Section>
       )}
       {airport.length > 0 && <Section title="Airport cab and transfers"><AirportServices services={airport} /></Section>}
+      <Related related={initialData.related} name={name === "Varanasi Sarnath" ? "Varanasi" : name} show={["guides", "experiences"]} />
       {gallery.length > 1 && <Section title={`${name} in pictures`}><Gallery images={gallery} /></Section>}
     </TravelPage>
   );

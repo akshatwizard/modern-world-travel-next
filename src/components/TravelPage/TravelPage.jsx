@@ -38,7 +38,7 @@ function CrumbData({ crumbs, title }) {
 export function TravelPage({ crumbs = [], title, lead, points = [], actions, photo, facts = [], enquiry, children }) {
   const shown = facts.filter((fact) => fact?.value);
   // Designed graphics carry text, so they are never cropped.
-  const shape = /-day-\d+\.jpe?g/i.test(photo?.desktop || "") ? "graphic" : /-card(-desktop)?\.jpe?g/i.test(photo?.desktop || "") ? "card" : "photo";
+  const shape = photo?.shape ? photo.shape : /-day-\d+\.jpe?g/i.test(photo?.desktop || "") ? "graphic" : /-card(-desktop)?\.jpe?g/i.test(photo?.desktop || "") ? "card" : "photo";
   return (
     <div className={s.page} data-travel-page="">
       <CrumbData crumbs={crumbs} title={title} />
@@ -68,7 +68,7 @@ export function TravelPage({ crumbs = [], title, lead, points = [], actions, pho
             <div className={s.actions}>{actions}</div>
           </div>
           <div className={s.heroPhoto} data-shape={shape}>
-            <HeroImage desktop={photo?.desktop} mobile={shape === "photo" ? photo?.mobile : photo?.desktop} alt={photo?.alt || title} label={title} />
+            <HeroImage desktop={photo?.desktop} mobile={shape === "photo" || shape === "wide" ? photo?.mobile : photo?.desktop} alt={photo?.alt || title} label={title} />
           </div>
         </div>
       </section>
@@ -98,6 +98,25 @@ export function TravelPage({ crumbs = [], title, lead, points = [], actions, pho
         <a className={s.buttonLine} href={PHONE_LINK}>Call us</a>
         <a className={s.button} href="#enquire">Get a quote</a>
       </div>
+    </div>
+  );
+}
+
+/** Page frame for a list, such as the blog: title across the top, full-width content. */
+export function ListPage({ crumbs, title, lead, children }) {
+  return (
+    <div className={s.page} data-travel-page="">
+      <CrumbData crumbs={crumbs} title={title} />
+      <section className={s.hero}>
+        <div className={`${s.wrap} ${s.listHead}`}>
+          <nav aria-label="Breadcrumb" className={s.crumbs}>
+            {crumbs.map((crumb, i) => <span key={crumb.href}>{i > 0 && " / "}<Link href={crumb.href}>{crumb.name}</Link></span>)}
+          </nav>
+          <h1 className={s.title}>{title}</h1>
+          <p className={s.lead}>{lead}</p>
+        </div>
+      </section>
+      <div className={`${s.wrap} ${s.listBody}`}>{children}</div>
     </div>
   );
 }

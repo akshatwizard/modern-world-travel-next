@@ -59,7 +59,7 @@ const page = (path, changeFrequency, priority, changed) => ({
   priority,
 });
 
-function menuPages(menus) {
+function menuPages(menus, changed) {
   return list(menus).flatMap((menu) =>
     list(menu.sections)
       .filter((section) => section.title !== "Favourite Cities") // listed from the feed
@@ -67,7 +67,7 @@ function menuPages(menus) {
       .filter((item) => item?.url)
       .map((item) => {
         const folder = { Packages: "tour-package", Experience: "experience" }[menu.title] || "tours-location";
-        return page(`/${folder}/${item.url}`, "weekly", 0.7);
+        return page(`/${folder}/${item.url}`, "weekly", 0.7, folder === "experience" ? Number(changed?.[item.nid]) : undefined);
       })
   );
 }
@@ -98,9 +98,9 @@ export default async function sitemap() {
     ...list(feed?.destination)
       .filter((item) => item?.city_url && item?.destination_url)
       .map((item) => page(`/destination/${item.city_url}/${item.destination_url}`, "weekly", 0.7, Number(feed.changed?.[item.nid]))),
-    ...menuPages(menu),
+    ...menuPages(menu, feed?.changed),
     ...list(tours).filter((tour) => tour?.url).map((tour) => page(`/tour-package/${tour.url}`, "weekly", 0.8)),
-    ...list(blogs).filter((blog) => blog?.url).map((blog) => page(`/blog/${blog.url}`, "weekly", 0.8)),
+    ...list(blogs).filter((blog) => blog?.url).map((blog) => page(`/blog/${blog.url}`, "weekly", 0.8, Number(feed?.changed?.[blog.nid]))),
   ];
 
   const unique = new Map();
