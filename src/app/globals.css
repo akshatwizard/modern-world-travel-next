@@ -189,3 +189,23 @@
   margin-top: 0.4em;
 }
 
+
+/* Redesigned package, city, destination and day pages (TravelPage): the logo
+   sits inside the header, and the "to top" button clears the phone bar. */
+body:has([data-travel-page]) .header.-type-3,
+body:has([data-travel-page]) .header.-type-3.-is-sticky {
+  position: fixed; /* from the start, so the page does not jump on the first scroll */
+  background-color: #fff;
+}
+body:has([data-travel-page]) main { padding-top: 88px; }
+body:has([data-travel-page]) .header-logo-btn img,
+body:has([data-travel-page]) .header.-type-3.-is-sticky .header-logo-btn img {
+  margin-top: 0;
+  width: auto;
+  height: 64px;
+}
+@media (max-width: 767px) {
+  body:has([data-travel-page]) { padding-bottom: 68px; }
+  body:has([data-travel-page]) main { padding-top: 75px; }
+  body:has([data-travel-page]) .toTopButton { bottom: 84px; }
+}
