@@ -1,309 +1,109 @@
+import { DRUPAL_BASE_URL } from "@/lib/drupal";
+
 export const dynamic = "force-static";
 export const revalidate = 3600;
 
-function extractUrlsFromMenu(menuData, baseUrl) {
-    const urls = [];
-    const menus = menuData?.data || [];
-    if (!Array.isArray(menus)) {
-        return urls; 
-    }
+/**
+ * sitemap.xml: every page we want on Google, once, at its final address.
+ *
+ * lastModified is only given when the admin panel knows the real date.
+ * Google ignores the dates of a site that marks every page as changed today.
+ */
 
-    menus.forEach((menu) => {
-        if (!menu.sections || !Array.isArray(menu.sections)) {
-            return;
-        }
-        menu.sections.forEach((section) => {
-            if (!section.items || !Array.isArray(section.items)) {
-                return;
-            }
-            section.items.forEach((item) => {
-                if (!item?.url) {
-                    return;
-                }
-                let path = "";
-                if (section.title === "Favourite Cities") {
-                    //path = `/city/${item.url}`;
-                } else if (menu.title === "Packages") {
-                    path = `/tour-package/${item.url}`;
-                } else if (menu.title === "Experience") {
-                    path = `/experience/${item.url}`;
-                } else if (menu.title === "Destination") {
-                    path = `/tours-location/${item.url}`;
-                } else {
-                    path = `/tours-location/${item.url}`;
-                }
-                urls.push({
-                    url: `${baseUrl}${path}`,
-                    lastModified: new Date(),
-                    changeFrequency: "weekly",
-                    priority: 0.7,
-                });
-            });
-        });
-    });
-    console.log("Generated URLs:", urls.length);
-    return urls;
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.modernworldtravel.com";
+
+// Old or duplicate city records. Their addresses redirect (see next.config.mjs).
+const REDIRECTED_CITIES = new Set([
+  "varanasi-packages",
+  "gaya-packages",
+  "kashi-vishwanath-temple-packages",
+  "-krabi--packages",
+  "phuket--packages",
+]);
+// Shorter than this with no places listed is an unfinished city page.
+const MIN_CITY_TEXT = 150;
+
+const STATIC_PAGES = [
+  ["", "daily", 1],
+  ["/about-us", "monthly", 0.8],
+  ["/contact-us", "monthly", 0.8],
+  ["/international-tour-package", "monthly", 0.8],
+  ["/varanasi-airport-services", "monthly", 0.8],
+  ["/blog", "daily", 0.9],
+  ["/gallery/landscape-image", "monthly", 0.5],
+  ["/gallery/landscape-video", "monthly", 0.5],
+  ["/gallery/portrait-image", "monthly", 0.5],
+  ["/gallery/portrait-video", "monthly", 0.5],
+];
+
+const list = (value) => (Array.isArray(value) ? value : []);
+
+async function getData(name) {
+  try {
+    const response = await fetch(`${DRUPAL_BASE_URL}/api/${name}`, { cache: "no-store", signal: AbortSignal.timeout(20000) });
+    if (!response.ok) throw new Error(`status ${response.status}`);
+    return (await response.json())?.data;
+  } catch (error) {
+    // When the hourly refresh fails, stopping here keeps the last good sitemap
+    // online. A new build has none to keep, so it goes on without this part.
+    if (process.env.NEXT_PHASE !== "phase-production-build") throw new Error(`Sitemap: ${name}: ${error.message}`);
+    console.error(`Sitemap: ${name} not read: ${error.message}`);
+    return null;
+  }
 }
 
-function extractBlogUrls(blogData, baseUrl) {
-    const urls = [];
-    const blogs = blogData?.data || [];
-    if (!Array.isArray(blogs)) {
-        return urls;
-    }
-    blogs.forEach((blog) => {
-        if (!blog?.url) {
-        return;
-        }
-        urls.push({
-            url: `${baseUrl}/blog/${blog.url}`,
-            lastModified: new Date(),
-            changeFrequency: "weekly",
-            priority: 0.8,
-        });
-    });
-    return urls;
+const page = (path, changeFrequency, priority, changed) => ({
+  url: `${SITE}${path}`,
+  ...(changed ? { lastModified: new Date(changed * 1000) } : {}),
+  changeFrequency,
+  priority,
+});
+
+function menuPages(menus) {
+  return list(menus).flatMap((menu) =>
+    list(menu.sections)
+      .filter((section) => section.title !== "Favourite Cities") // listed from the feed
+      .flatMap((section) => list(section.items))
+      .filter((item) => item?.url)
+      .map((item) => {
+        const folder = { Packages: "tour-package", Experience: "experience" }[menu.title] || "tours-location";
+        return page(`/${folder}/${item.url}`, "weekly", 0.7);
+      })
+  );
 }
 
-function extractInternationalTourUrls(internationalTourPages, baseUrl) {
-    const urls = [];
-    const tours = internationalTourPages?.data || [];
-    if (!Array.isArray(tours)) {
-        return urls;
-    }
-    tours.forEach((tour) => {
-        if (!tour?.url) {
-        return;
-        }
-        urls.push({
-            url: `${baseUrl}/tour-package/${tour.url}`,
-            lastModified: new Date(),
-            changeFrequency: "weekly",
-            priority: 0.8,
-        });
-    });
-    return urls;
-}
-
-function extractDestinationUrls(destinationData, baseUrl) {
-    const urls = [];
-
-    const destinations = destinationData?.data?.destination || [];
-
-    if (!Array.isArray(destinations)) {
-        return urls;
-    }
-
-    destinations.forEach((destination) => {
-        if (!destination?.city_url || !destination?.destination_url) return;
-
-        urls.push({
-            url: `${baseUrl}/destination/${destination.city_url}/${destination.destination_url}`, 
-            lastModified: new Date(),
-            changeFrequency: "weekly",
-            priority: 0.7,
-        });
-    });
-
-    return urls;
-}
-
-function extractCityUrls(destinationData, baseUrl) {
-    const urls = [];
-    const cities = destinationData?.data?.city || [];
-    if (!Array.isArray(cities)) {
-        return urls;
-    }
-    cities.forEach((city) => {
-        if (!city?.city_url) return;
-
-        urls.push({
-            url: `${baseUrl}/city/${city.city_url}`,
-            lastModified: new Date(),
-            changeFrequency: "weekly",
-            priority: 0.7,
-        });
-    });
-
-    return urls;
+function cityPages(feed) {
+  // all_cities comes with the December 2026 admin panel update; "city" is the older, shorter list.
+  const cities = feed?.all_cities
+    ? list(feed.all_cities).filter((city) => city.places > 0 || city.length >= MIN_CITY_TEXT)
+    : list(feed?.city).map((city) => ({ url: city.city_url }));
+  return cities
+    .filter((city) => city.url && !REDIRECTED_CITIES.has(city.url) && !/-old-\d+/.test(city.url))
+    .map((city) => page(`/city/${city.url}`, "weekly", 0.7, city.changed));
 }
 
 export default async function sitemap() {
-    const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://www.modernworldtravel.com";
-    const staticPages = [
-    {
-        url: `${baseUrl}`,
-        lastModified: new Date(),
-        changeFrequency: "daily",
-        priority: 1.0,
-    },
-    {
-        url: `${baseUrl}/about-us`,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.8,
-    },
-    {
-        url: `${baseUrl}/contact-us`,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.8,
-    },
-    {
-        url: `${baseUrl}/gallery/landscape-image`,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.8,
-    },
-    {
-        url: `${baseUrl}/gallery/landscape-video`,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.8,
-    },
-    {
-        url: `${baseUrl}/gallery/portrait-image`,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.8,
-    },
-    {
-        url: `${baseUrl}/gallery/portrait-video`,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.8,
-    },
-    {
-        url: `${baseUrl}/international-tour-package`,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.8,
-    },
-    {
-        url: `${baseUrl}/blog`,
-        lastModified: new Date(),
-        changeFrequency: "daily",
-        priority: 0.9,
-    },
-    ];
-    let menuPages = [];
-    let blogPages = [];
-    let internationalTourPages = [];
-    let destinationPages = [];
-    let cityPages = [];
-    try {
-        const menuResponse = await fetch(
-            "https://admin.modernworldtravel.com/api/header-menu",
-            {
-                cache: "no-store",
-            }
-        );
-        if (menuResponse.ok) {
-            const menuData = await menuResponse.json();
-            menuPages = extractUrlsFromMenu(
-                menuData,
-                baseUrl
-            );
-            console.log(
-                "Menu URLs Generated:",
-                menuPages.length
-            );
-        } else {
-            console.log(
-                "Menu API Failed:",
-                menuResponse.status
-            );
-        }
-        
-        /**
-         * BLOG API
-         */
-        const blogResponse = await fetch(
-            "https://admin.modernworldtravel.com/api/blog",
-            {
-                cache: "no-store",
-            }
-        );
-        if (blogResponse.ok) {
-            const blogData = await blogResponse.json();
-            blogPages = extractBlogUrls(
-                blogData,
-                baseUrl
-            );
-        } else {
-            console.log(
-                "Blog API Failed:",
-                blogResponse.status
-            );
-        }
-        
-        /**
-         * International Tour Package API
-         */
-        const InternationalTourResponse = await fetch(
-            "https://admin.modernworldtravel.com/api/international-tour-package",
-            {
-                cache: "no-store",
-            }
-        );
-        if (InternationalTourResponse.ok) {
-            const international_tourData = await InternationalTourResponse.json();
-            internationalTourPages = extractInternationalTourUrls(
-                international_tourData,
-                baseUrl
-            );
-        } else {
-            console.log(
-                "Tour API Failed:",
-                InternationalTourResponse.status
-            );
-        }
-        
-        /**
-         * NEW: Destination Sitemap API
-         */
-        const destinationResponse = await fetch(
-            "https://admin.modernworldtravel.com/api/sitemap",
-            {
-                cache: "no-store",
-            }
-        );
-        if (destinationResponse.ok) {
-            const destinationData = await destinationResponse.json();
-            destinationPages = extractDestinationUrls(
-                destinationData,
-                baseUrl
-            );
-            cityPages = extractCityUrls(destinationData, baseUrl);
+  const [feed, menu, blogs, tours] = await Promise.all([
+    getData("sitemap"),
+    getData("header-menu"),
+    getData("blog"),
+    getData("international-tour-package"),
+  ]);
 
-            console.log(
-                "Destination URLs Generated:",
-                destinationPages.length
-            );
-        } else {
-            console.log(
-                "Destination API Failed:",
-                destinationResponse.status
-            );
-        }
-        
-    } catch (error) {
-        console.log("Sitemap Error:", error);
-    }
-    
-    const allPages = [
-        ...staticPages,
-        ...menuPages,
-        ...blogPages,
-        ...internationalTourPages,
-        ...destinationPages,
-        ...cityPages,
-    ];
-    
-    const uniquePages = Array.from(
-        new Map(allPages.map((item) => [item.url, item])).values(),
-    );
-    console.log("Final Sitemap URLs:", uniquePages.length);
-    return uniquePages;
+  const pages = [
+    ...STATIC_PAGES.map(([path, often, priority]) => page(path, often, priority)),
+    // Pages with a real change date come first, because the first copy of an address wins.
+    ...list(feed?.package).filter((item) => item.url).map((item) => page(`/tour-package/${item.url}`, "weekly", 0.9, item.changed)),
+    ...cityPages(feed),
+    ...list(feed?.destination)
+      .filter((item) => item?.city_url && item?.destination_url)
+      .map((item) => page(`/destination/${item.city_url}/${item.destination_url}`, "weekly", 0.7, Number(feed.changed?.[item.nid]))),
+    ...menuPages(menu),
+    ...list(tours).filter((tour) => tour?.url).map((tour) => page(`/tour-package/${tour.url}`, "weekly", 0.8)),
+    ...list(blogs).filter((blog) => blog?.url).map((blog) => page(`/blog/${blog.url}`, "weekly", 0.8)),
+  ];
+
+  const unique = new Map();
+  for (const item of pages) if (!unique.has(item.url)) unique.set(item.url, item);
+  return [...unique.values()];
 }
