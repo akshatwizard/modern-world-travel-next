@@ -290,7 +290,7 @@ export default function ItineraryOrTourPackagePage({ initialData }) {
                                                                 <h5 className="text-[#eb6605]! text-18 lh-14 fw-500">
                                                                     {city.title}
                                                                 </h5>
-                                                                <p className="text-xs md:text-sm">{city.city_details?.slice(0, 30)}...</p>
+                                                                <p className="text-xs md:text-sm">{preview(city.city_details, 40)}</p>
                                                             </div>
                                                         </Link>
                                                     ))}

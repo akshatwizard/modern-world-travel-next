@@ -38,7 +38,7 @@ export async function generateMetadata({ params }) {
         return {
             title: data.city.meta_title || `${data.city.title || "City"} - Modern World Travel`,
             description: data.city.meta_description ||
-                data.city.city_details?.substring(0, 160) ||
+                String(data.city.city_details || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().substring(0, 160) ||
                 `Explore ${data.city.title || "this city"} with Modern World Travel`,
             alternates: {
                 canonical: `${baseUrl}/city/${slug}`,
