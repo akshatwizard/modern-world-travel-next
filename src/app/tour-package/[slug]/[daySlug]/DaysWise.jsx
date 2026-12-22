@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import HeroImage from "@/components/HeroImage/HeroImage";
 import {
     ArrowLeft,
     ArrowRight,
@@ -53,20 +54,21 @@ export default function DaysWise({ day, itinerary, slug, allDays }) {
                             <div className="relative">
                                 <div className="absolute -right-3 -top-3 hidden h-full w-full rounded-3xl border-2 border-[#eb6605]/40 lg:block" />
                                 <div className="relative overflow-hidden rounded-3xl shadow-2xl">
-                                    <img
-                                        src={itinerary.desktop_banner_image || "/assets/img/hero/1.png"}
-                                        alt={itinerary.title || "Tour banner"}
-                                        className="hidden h-[420px] w-full object-cover md:block"
-                                    />
-                                    <img
-                                        src={
-                                            itinerary.mobile_banner_image ||
-                                            itinerary.desktop_banner_image ||
-                                            "/assets/img/hero/1.png"
-                                        }
-                                        alt={itinerary.title || "Tour banner"}
-                                        className="h-64 w-full object-cover md:hidden"
-                                    />
+                                    <div className="relative h-64 w-full md:h-[420px]">
+                                        {day.day_image?.url ? (
+                                            <HeroImage
+                                                desktop={day.day_image.url}
+                                                mobile={day.day_image.url}
+                                                alt={day.day_image.alt || day.day_title || "Day picture"}
+                                            />
+                                        ) : (
+                                            <HeroImage
+                                                desktop={itinerary.desktop_banner_image}
+                                                mobile={itinerary.mobile_banner_image}
+                                                alt={itinerary.desktop_banner_alt || itinerary.title || "Tour banner"}
+                                            />
+                                        )}
+                                    </div>
                                 </div>
                             </div>
                             {allDays?.length > 0 && (

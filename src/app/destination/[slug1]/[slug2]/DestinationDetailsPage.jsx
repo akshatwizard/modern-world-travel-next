@@ -3,6 +3,8 @@ import BreadcrumbHeader from '@/components/BreadcrumbHeader/BreadcrumbHeader';
 import { Heading } from '@/components/Heading/Heading';
 import Link from 'next/link';
 import Image from 'next/image';
+import HeroImage from '@/components/HeroImage/HeroImage';
+import ImageGallery from '@/components/ImageGallery/ImageGallery';
 import { ChevronLeft } from 'lucide-react';
 export default function DestinationDetailsPage({ initialData }) {
     if (!initialData) return null;
@@ -50,20 +52,13 @@ export default function DestinationDetailsPage({ initialData }) {
                         <div className="relative order-2">
                             <div className="absolute -right-3 -top-3 hidden h-full w-full rounded-3xl border-2 border-[#eb6605]/40 lg:block" />
                             <div className="relative overflow-hidden rounded-3xl shadow-2xl">
-                                <img
-                                    src={initialData?.desktop_banner_image || "/assets/img/hero/1.png"}
-                                    alt={initialData?.title || "Banner"}
-                                    className="hidden h-[420px] w-full object-cover md:block"
-                                />
-                                <img
-                                    src={
-                                        initialData?.mobile_banner_image ||
-                                        initialData?.desktop_banner_image ||
-                                        "/assets/img/hero/1.png"
-                                    }
-                                    alt={initialData?.title || "Banner"}
-                                    className="h-64 w-full object-cover md:hidden"
-                                />
+                                <div className="relative h-64 w-full md:h-[420px]">
+                                    <HeroImage
+                                        desktop={initialData?.desktop_banner_image}
+                                        mobile={initialData?.mobile_banner_image}
+                                        alt={initialData?.desktop_banner_alt || initialData?.title || "Banner"}
+                                    />
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -90,6 +85,7 @@ export default function DestinationDetailsPage({ initialData }) {
                                         }}
                                     />
                                 )}
+                                <ImageGallery images={initialData.gallery_images} title="Photo gallery" className="my-4" />
                                 {initialData.opening_closing_time_days && (
                                     <div className="destination-table">
                                         <div className="destination-time-title">

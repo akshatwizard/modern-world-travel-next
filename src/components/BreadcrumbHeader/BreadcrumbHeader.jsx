@@ -1,8 +1,10 @@
 import React from 'react';
+import HeroImage from '@/components/HeroImage/HeroImage';
 
 const BreadcrumbHeader = ({
   desktopImage,
   mobileImage,
+  imageAlt = '',
   shapeImage,
   title,
   subtitle
@@ -11,18 +13,12 @@ const BreadcrumbHeader = ({
     <section className="pageHeader -type-1 is-in-view">
       <div className="pageHeader__bg relative">
         <div className="relative w-full h-full">
-          <img 
-            src={desktopImage} 
-            alt="background" 
-            className="desktop-banner-img absolute inset-0 w-full h-full object-cover hidden md:block"
+          <HeroImage
+            desktop={desktopImage}
+            mobile={mobileImage}
+            alt={imageAlt}
+            desktopSizes="100vw"
           />
-          {mobileImage && (
-            <img 
-              src={mobileImage} 
-              alt="background" 
-              className="mobile-banner-im absolute inset-0 w-full h-full object-cover block md:hidden"
-            />
-          )}
           <div className={`absolute inset-0 bg-linear-to-r from-black/40 to-[#004d91]/30`}></div>
         </div>
         {/* {shapeImage && (
