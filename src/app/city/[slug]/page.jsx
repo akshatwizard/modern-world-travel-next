@@ -1,20 +1,21 @@
-export const dynamic = 'force-dynamic';
+// Cached for 5 minutes (see src/lib/drupal.js); refreshed in the background.
+export const revalidate = 300;
+import { drupalGet, rethrowIfDrupalDown } from "@/lib/drupal";
+// Build no pages up front: each one is rendered on its first visit, then
+// cached and refreshed like the rest of the site.
+export async function generateStaticParams() {
+    return [];
+}
 import { redirect } from "next/navigation";
-export const revalidate = 0;
 import React from 'react';
 import CityPage from './CityPage';
-import axios from "axios";
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || '';
 async function getCityDetails(slug) {
     try {
-        const { data: response } = await axios.get(
-            `https://admin.modernworldtravel.com/api/city/${slug}`,
-            {
-                cache: 'no-store',
-            }
-        );
+        const response = await drupalGet(`api/city/${slug}`);
         return response.data;
     } catch (error) {
+        rethrowIfDrupalDown(error);
         console.error("Error fetching city details:", error);
         return null;
     }
@@ -44,6 +45,7 @@ export async function generateMetadata({ params }) {
             },
         };
     } catch (error) {
+        rethrowIfDrupalDown(error);
         return {
             title: 'Modern World Travel',
             description: 'Explore city details and packages',

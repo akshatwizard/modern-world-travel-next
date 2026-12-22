@@ -1,20 +1,13 @@
-import { QueryClient } from "@tanstack/react-query";
-import axios from "axios";
+import { drupalGet, rethrowIfDrupalDown } from "@/lib/drupal";
 import { Footer } from "./Footer";
 
 export default async function FooterWrapper() {
-  const queryClient = new QueryClient();  
   try {
-    const data = await queryClient.fetchQuery({
-      queryKey: ["treanding-destinations-footer"],
-      queryFn: async () => {
-        const res = await axios.get('https://admin.modernworldtravel.com/api/home-trending-destinations');
-        return res.data;
-      },
-    });
+    const data = await drupalGet("api/home-trending-destinations");
 
     return <Footer initialData={data} />;
   } catch (error) {
+    rethrowIfDrupalDown(error);
     console.error("Failed to fetch trending destinations:", error);
     return <Footer initialData={[]} />;
   }

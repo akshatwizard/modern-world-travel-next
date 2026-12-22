@@ -1,13 +1,8 @@
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+import { drupalGet, rethrowIfDrupalDown } from "@/lib/drupal";
 import { HomePortraitImage } from "./HomePortraitImage";
-const PORTRAIT_API_URL = 'https://admin.modernworldtravel.com/api/home-portrait-img';
 export default async function HomePortraitImageWrapper() {
     try {
-        const res = await fetch(PORTRAIT_API_URL, {
-            cache: "no-store",
-        });
-        const response = await res.json();
+        const response = await drupalGet("api/home-portrait-img");
         if (response?.status === true && Array.isArray(response.data)) {
             return (
                 <HomePortraitImage
@@ -19,6 +14,7 @@ export default async function HomePortraitImageWrapper() {
             throw new Error("Invalid API response format");
         }
     } catch (error) {
+        rethrowIfDrupalDown(error);
         return (
             <HomePortraitImage
                 initialData={[]}

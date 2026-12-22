@@ -1,21 +1,19 @@
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+// Cached for 5 minutes (see src/lib/drupal.js); refreshed in the background.
+export const revalidate = 300;
+import { drupalGet, rethrowIfDrupalDown } from "@/lib/drupal";
 import React from 'react';
 import VaranasiAirportServicesPage from './varanasiAirportServicesPage';
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || '';
 
 async function getAirportServices() {
-  try {
-    const res = await fetch(
-      'https://admin.modernworldtravel.com/api/varansi-airport-services',
-      { cache: 'no-store' }
-    );
-    if (!res.ok) return null;
-    return await res.json();
-  } catch (error) {
-    console.error('Error fetching airport services:', error);
-    return null;
-  }
+    try {
+        const response = await drupalGet('api/varansi-airport-services');
+        return response;
+    } catch (error) {
+        rethrowIfDrupalDown(error);
+        console.error("Error fetching airport services:", error);
+        return null;
+    }
 }
 
 export async function generateMetadata() {

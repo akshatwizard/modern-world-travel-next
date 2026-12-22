@@ -1,20 +1,21 @@
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+// Cached for 5 minutes (see src/lib/drupal.js); refreshed in the background.
+export const revalidate = 300;
+import { drupalGet, rethrowIfDrupalDown } from "@/lib/drupal";
+// Build no pages up front: each one is rendered on its first visit, then
+// cached and refreshed like the rest of the site.
+export async function generateStaticParams() {
+    return [];
+}
 import React from 'react';
 import GallerySlugPage from './GallerySlugPage';
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || '';
 async function getGalleryDetails(slug) {
     try {
-        const res = await fetch(
-            `https://admin.modernworldtravel.com/api/gallery/${slug}`,
-            {
-                cache: 'no-store',
-            }
-        );
-        if (!res.ok) return null;
-        return await res.json();
+        const response = await drupalGet(`api/gallery/${slug}`);
+        return response;
     } catch (error) {
-        console.error('Error fetching gallery details:', error);
+        rethrowIfDrupalDown(error);
+        console.error("Error fetching gallery details:", error);
         return null;
     }
 }
