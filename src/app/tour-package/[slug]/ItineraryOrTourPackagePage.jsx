@@ -15,12 +15,22 @@ import {
 import EnquiryModal from '@/components/EnquiryModal/EnquiryModal';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
+import HeroImage from '@/components/HeroImage/HeroImage';
+import ImageGallery from '@/components/ImageGallery/ImageGallery';
+
+// Plain-text preview of a day's HTML description.
+const preview = (html, max = 150) => {
+    const text = String(html || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+    return text.length > max ? text.slice(0, max).replace(/\s+\S*$/, '') + '…' : text;
+};
 export default function ItineraryOrTourPackagePage({ initialData }) {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedTour, setSelectedTour] = useState(null);
     const pathname = usePathname();
 
-    const { title, tour_package_slug, itinerary_description, duration, desktop_banner_image, mobile_banner_image, highlights, inclusions, exclusions, for_daywise = [], cover_city = [] } = initialData;
+    const { title, tour_package_slug, itinerary_description, duration, desktop_banner_image, mobile_banner_image, desktop_banner_alt, highlights, inclusions, exclusions, for_daywise = [], cover_city = [], route_map_image, gallery_images = [] } = initialData;
+    const daysWithImages = for_daywise.some((d) => d?.day_image?.url);
     return (
         <>
             {/* <BreadcrumbHeader
@@ -75,16 +85,13 @@ export default function ItineraryOrTourPackagePage({ initialData }) {
                         <div className="relative order-2">
                             <div className="absolute -right-3 -top-3 hidden h-full w-full rounded-3xl border-2 border-[#eb6605]/40 lg:block" />
                             <div className="relative overflow-hidden rounded-3xl shadow-2xl">
-                                <img
-                                    src={desktop_banner_image || "/assets/img/hero/1.png"}
-                                    alt={title || "Tour package"}
-                                    className="hidden h-[420px] w-full object-cover md:block"
-                                />
-                                <img
-                                    src={mobile_banner_image || desktop_banner_image || "/assets/img/hero/1.png"}
-                                    alt={title || "Tour package"}
-                                    className="h-64 w-full object-cover md:hidden"
-                                />                                
+                                <div className="relative h-64 w-full md:h-[420px]">
+                                    <HeroImage
+                                        desktop={desktop_banner_image}
+                                        mobile={mobile_banner_image}
+                                        alt={desktop_banner_alt || title || "Tour package"}
+                                    />
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -114,6 +121,69 @@ export default function ItineraryOrTourPackagePage({ initialData }) {
                                             />
                                         </div>
                                     )}
+
+                                    {/* ─── Route map ───────────────────────────────── */}
+                                    {route_map_image?.url && (
+                                        <figure className="route-map mt-8 mb-0 mx-0 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+                                            <h2 className="px-3 pt-3 text-2xl font-semibold text-[#004d91] md:px-4 md:pt-4">Your route</h2>
+                                            <a
+                                                href={route_map_image.url}
+                                                target="_blank"
+                                                rel="noopener"
+                                                className="relative mt-3 block aspect-[3/2] w-full"
+                                                title="Open the route map full size"
+                                            >
+                                                <Image
+                                                    src={route_map_image.url}
+                                                    alt={route_map_image.alt || `Route map for ${title}`}
+                                                    fill
+                                                    sizes="(min-width: 1024px) 66vw, 100vw"
+                                                    className="object-contain"
+                                                />
+                                            </a>
+                                        </figure>
+                                    )}
+
+                                    {/* ─── Day by day, with pictures ───────────────── */}
+                                    {daysWithImages && (
+                                        <div className="day-cards mt-8">
+                                            <h2 className="mb-4 text-2xl font-semibold text-[#004d91]">Day by day</h2>
+                                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                                {for_daywise.map((day, index) => (
+                                                    <Link
+                                                        key={day.nid || index}
+                                                        href={`/tour-package/${tour_package_slug}/day-${index + 1}`}
+                                                        className="group block overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                                                    >
+                                                        <div className="relative aspect-[3/2] w-full overflow-hidden bg-gray-100">
+                                                            {day.day_image?.url ? (
+                                                                <Image
+                                                                    src={day.day_image.url}
+                                                                    alt={day.day_image.alt || day.day_title || `Day ${index + 1}`}
+                                                                    fill
+                                                                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                                                                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                                                                />
+                                                            ) : (
+                                                                <div className="flex h-full w-full items-center justify-center text-3xl font-bold text-[#eb6605]">
+                                                                    Day {index + 1}
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                        <div className="px-4 py-3">
+                                                            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#eb6605]">Day {index + 1}</div>
+                                                            <div className="text-base font-semibold leading-6 text-[#004d91] group-hover:text-[#0a6cc4]">{day.day_title}</div>
+                                                            {day.day_description && (
+                                                                <p className="mt-1 mb-0 text-sm leading-relaxed text-gray-600">{preview(day.day_description)}</p>
+                                                            )}
+                                                        </div>
+                                                    </Link>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    <ImageGallery images={gallery_images} title="Photo gallery" className="mt-8 mb-6" />
 
 
                                     {/* ─── Inclusions ──────────────────────────────── */}
@@ -207,11 +277,13 @@ export default function ItineraryOrTourPackagePage({ initialData }) {
                                                 <div className="d-flex y-gap-20 flex-column">
                                                     {cover_city.map((city, index) => (
                                                         <Link href={`/city/${city.city_url}`} className="d-flex align-center tour-cover-a" key={city.nid || index}>
-                                                            <div className="size-70 overflow-hidden rounded-12">
-                                                                <img
+                                                            <div className="relative size-70 shrink-0 overflow-hidden rounded-12">
+                                                                <Image
                                                                     src={city.city_img_path || "/assets/modern-img/Vrindavan.jpg"}
                                                                     alt={city.title || "city"}
-                                                                    className="img-cover"
+                                                                    fill
+                                                                    sizes="70px"
+                                                                    className="object-cover"
                                                                 />
                                                             </div>
                                                             <div className="ml-20">

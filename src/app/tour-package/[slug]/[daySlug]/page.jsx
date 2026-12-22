@@ -68,6 +68,7 @@ export default async function DayWiseDetailPage({ params }) {
         duration: data.duration,
         desktop_banner_image: data.desktop_banner_image,
         mobile_banner_image: data.mobile_banner_image,
+        desktop_banner_alt: data.desktop_banner_alt,
         highlights: data.highlights,
         inclusions: data.inclusions,
         exclusions: data.exclusions,

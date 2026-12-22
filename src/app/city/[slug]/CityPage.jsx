@@ -3,6 +3,8 @@ import React, { useState } from 'react';
 import BreadcrumbHeader from '@/components/BreadcrumbHeader/BreadcrumbHeader';
 import { Heading } from '@/components/Heading/Heading';
 import Image from 'next/image';
+import HeroImage from '@/components/HeroImage/HeroImage';
+import ImageGallery from '@/components/ImageGallery/ImageGallery';
 import Link from 'next/link';
 import { Leaf, Star, Droplet, Flame, MapPin, Compass, Circle, Globe,ChevronLeft } from 'lucide-react';
 import EnquiryVaranasiAirportModal from '@/components/EnquiryVaranasiAirportModal/EnquiryVaranasiAirportModal';
@@ -94,20 +96,13 @@ export default function CityPage({ initialData }) {
                         <div className="relative order-2">
                             <div className="absolute -right-3 -top-3 hidden h-full w-full rounded-3xl border-2 border-[#eb6605]/40 lg:block" />
                             <div className="relative overflow-hidden rounded-3xl shadow-2xl">
-                                <img
-                                    src={city.desktop_banner_image || "/assets/img/hero/1.png"}
-                                    alt={city.title || "City banner"}
-                                    className="hidden h-[420px] w-full object-cover md:block"
-                                />
-                                <img
-                                    src={
-                                        city.mobile_banner_image ||
-                                        city.desktop_banner_image ||
-                                        "/assets/img/hero/1.png"
-                                    }
-                                    alt={city.title || "City banner"}
-                                    className="h-64 w-full object-cover md:hidden"
-                                />
+                                <div className="relative h-64 w-full md:h-[420px]">
+                                    <HeroImage
+                                        desktop={city.desktop_banner_image}
+                                        mobile={city.mobile_banner_image}
+                                        alt={city.desktop_banner_alt || city.title || "City banner"}
+                                    />
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -124,6 +119,7 @@ export default function CityPage({ initialData }) {
                                             <div className="text-lg" dangerouslySetInnerHTML={{ __html: city.city_details }} />
                                         </div>
                                     )}
+                                    <ImageGallery images={city.gallery_images} title={`${city.title} in pictures`} className="mb-5" />
                                     {destinations.length > 0 && (
                                         <div className="city_inner destination-table">
                                             <h2 className="!text-[22px] !sm:text-[16px] !md:text-[20px] lg:text-[22px]">Destinations</h2>
