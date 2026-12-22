@@ -2,6 +2,7 @@
 const nextConfig = {
   htmlLimitedBots: /.*/,
   images: {
+    qualities: [62, 75], // 62 for small cards, 75 for everything else
     remotePatterns: [
       {
         protocol: "https",

@@ -86,7 +86,7 @@ export const HomeAbout = () => {
                                                         src={image.src}
                                                         width={1600} height={1067}
                                                         sizes="(max-width: 767px) 92vw, 540px"
-                                                        {...(index === 0 ? { preload: true, fetchPriority: "high" } : { loading: "lazy" })}
+                                                        {...(index === 0 ? { preload: true, fetchPriority: "high" } : { loading: "lazy", fetchPriority: "low" })}
                                                         className="w-full h-110 object-cover rounded-xl"
                                                         alt={image.alt}
                                                     />
