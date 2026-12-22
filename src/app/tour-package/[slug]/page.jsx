@@ -1,23 +1,21 @@
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+// Cached for 5 minutes (see src/lib/drupal.js); refreshed in the background.
+export const revalidate = 300;
+import { drupalGet, rethrowIfDrupalDown } from "@/lib/drupal";
+// Build no pages up front: each one is rendered on its first visit, then
+// cached and refreshed like the rest of the site.
+export async function generateStaticParams() {
+    return [];
+}
 import React from 'react';
 import { redirect } from 'next/navigation';
 import ItineraryOrTourPackagePage from './ItineraryOrTourPackagePage';
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || '';
 async function getItineraryDetails(slug) {
     try {
-        const res = await fetch(
-            `https://admin.modernworldtravel.com/api/itinerary/${slug}`,
-            {
-                cache: 'no-store',
-            }
-        );
-        if (!res.ok) {
-            return null;
-        }
-        const response = await res.json();
+        const response = await drupalGet(`api/itinerary/${slug}`);
         return response.data;
     } catch (error) {
+        rethrowIfDrupalDown(error);
         console.error("Error fetching Itinerary details:", error);
         return null;
     }
@@ -50,6 +48,7 @@ export async function generateMetadata({ params }) {
         };
 
     } catch (error) {
+        rethrowIfDrupalDown(error);
         return {
             title: 'Modern World Travel',
             description: 'Explore tour packages',

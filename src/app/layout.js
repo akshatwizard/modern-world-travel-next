@@ -7,6 +7,9 @@ import { Footer } from "@/components/Footer/Footer";
 import Provider from "@/lib/provider";
 import HeaderWrapper from "@/components/Header/HeaderWrapper";
 import FooterWrapper from "@/components/Footer/FooterWrapper";
+// Every page shows Drupal data (header menu, footer). Cache pages for 5
+// minutes and refresh them in the background; see src/lib/drupal.js.
+export const revalidate = 300;
 export const metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://www.modernworldtravel.com"

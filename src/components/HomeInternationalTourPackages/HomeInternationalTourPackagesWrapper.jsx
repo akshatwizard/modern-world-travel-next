@@ -1,22 +1,13 @@
-export const dynamic = "force-dynamic";
-import { QueryClient } from "@tanstack/react-query";
-import axios from "axios";
+import { drupalGet, rethrowIfDrupalDown } from "@/lib/drupal";
 import { HomeInternationalTourPackages } from "./HomeInternationalTourPackages";
 
 export default async function HomeInternationalTourPackagesWrapper() {
-  const queryClient = new QueryClient();  
   try {
-    const data = await queryClient.fetchQuery({
-      queryKey: ["International-Tour-Packages"],
-      queryFn: async () => {
-        const res = await axios.get('https://admin.modernworldtravel.com/api/home-international-tour');
-        return res.data;
-      },
-      staleTime: 0,
-    });
+    const data = await drupalGet("api/home-international-tour");
 
     return <HomeInternationalTourPackages initialData={data} />;
   } catch (error) {
+    rethrowIfDrupalDown(error);
     console.error("Failed to fetch trending destinations:", error);
     return <HomeInternationalTourPackages initialData={[]} />;
   }

@@ -1,20 +1,9 @@
-export const dynamic = "force-dynamic";
-import { QueryClient } from "@tanstack/react-query";
-import axios from "axios";
+import { drupalGet, rethrowIfDrupalDown } from "@/lib/drupal";
 import { HomeLandscapeVideo } from "./HomeLandscapeVideo";
 
-const LANDSCAPE_VIDEO_API_URL = 'https://admin.modernworldtravel.com/api/home-landscape-video';
 export default async function HomeLandscapeVideoWrapper() {
-    const queryClient = new QueryClient();
     try {
-        const response = await queryClient.fetchQuery({
-            queryKey: ["landscape-videos"],
-            queryFn: async () => {
-                const res = await axios.get(LANDSCAPE_VIDEO_API_URL);                
-                return res.data;
-            },
-            staleTime: 0,
-        });
+        const response = await drupalGet("api/home-landscape-video");
 
         console.log('Server: Video Query response:', {
             hasStatus: !!response?.status,
@@ -36,6 +25,7 @@ export default async function HomeLandscapeVideoWrapper() {
         }
 
     } catch (error) {
+        rethrowIfDrupalDown(error);
         return (
             <HomeLandscapeVideo
                 initialData={[]}

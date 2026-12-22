@@ -1,22 +1,11 @@
-export const dynamic = "force-dynamic";
-import { QueryClient } from "@tanstack/react-query";
-import axios from "axios";
+import { drupalGet, rethrowIfDrupalDown } from "@/lib/drupal";
 import { Header } from "./Header";
 export default async function HeaderWrapper() {
-  const queryClient = new QueryClient();
   try {
-    const menuList = await queryClient.fetchQuery({
-      queryKey: ["header-menu"],
-      queryFn: async () => {
-        const res = await axios.get(
-          "https://admin.modernworldtravel.com/api/header-menu"
-        );
-        return res.data?.data;
-      },
-      staleTime: 0,
-    });
+    const menuList = (await drupalGet("api/header-menu"))?.data;
     return <Header menuList={menuList} />;
   } catch (error) {
+    rethrowIfDrupalDown(error);
     console.error("Failed to fetch header menu:", error);
     return <Header menuList={[]} />;
   }

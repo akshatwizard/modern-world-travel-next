@@ -1,20 +1,23 @@
+// Cached for 5 minutes (see src/lib/drupal.js); refreshed in the background.
+export const revalidate = 300;
+import { drupalGet, rethrowIfDrupalDown } from "@/lib/drupal";
+// Build no pages up front: each one is rendered on its first visit, then
+// cached and refreshed like the rest of the site.
+export async function generateStaticParams() {
+    return [];
+}
 import { notFound } from "next/navigation";
 import DaysWise from "./DaysWise";
 
-const API_BASE = "https://admin.modernworldtravel.com";
 
 /* ─── Fetch full day-wise data ─────────────────── */
 async function getDayWiseData(itinerarySlug, daySlug) {
     try {
-        const res = await fetch(
-            `${API_BASE}/api/itinerary/day-wise-detail/${itinerarySlug}/${daySlug}`,
-            { cache: "no-store" }
-        );
-        if (!res.ok) return null;
-        const json = await res.json();
-        return json?.data?.status ? json.data : null;
-    } catch (err) {
-        console.error("API fetch error:", err);
+        const response = await drupalGet(`api/itinerary/day-wise-detail/${itinerarySlug}/${daySlug}`);
+        return response?.data?.status ? response.data : null;
+    } catch (error) {
+        rethrowIfDrupalDown(error);
+        console.error("API fetch error:", error);
         return null;
     }
 }

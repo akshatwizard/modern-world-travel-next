@@ -1,18 +1,16 @@
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+// Cached for 5 minutes (see src/lib/drupal.js); refreshed in the background.
+export const revalidate = 300;
+import { drupalGet, rethrowIfDrupalDown } from "@/lib/drupal";
 import React from 'react';
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || '';
 import { InternationalTourPackageList } from './InternationalTourPackageList';
 async function getInternationalPackages() {
     try {
-        const res = await fetch(
-            'https://admin.modernworldtravel.com/api/international-tour-package',
-            { cache: 'no-store' }
-        );
-        if (!res.ok) return null;
-        return await res.json();
+        const response = await drupalGet('api/international-tour-package');
+        return response;
     } catch (error) {
-        console.error('Error fetching international packages:', error);
+        rethrowIfDrupalDown(error);
+        console.error("Error fetching international packages:", error);
         return null;
     }
 }
@@ -45,6 +43,7 @@ export async function generateMetadata() {
         };
 
     } catch (e) {
+        rethrowIfDrupalDown(e);
         return {
             title: 'International Tour Packages - Modern World Travel',
             description: 'Explore international tour packages',

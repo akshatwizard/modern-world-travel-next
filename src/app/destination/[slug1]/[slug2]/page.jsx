@@ -1,23 +1,21 @@
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+// Cached for 5 minutes (see src/lib/drupal.js); refreshed in the background.
+export const revalidate = 300;
+import { drupalGet, rethrowIfDrupalDown } from "@/lib/drupal";
+// Build no pages up front: each one is rendered on its first visit, then
+// cached and refreshed like the rest of the site.
+export async function generateStaticParams() {
+    return [];
+}
 import React from 'react';
 import DestinationDetailsPage from './DestinationDetailsPage';
 import { redirect } from 'next/navigation';
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || '';
 async function getDestinationDetails(slug1, slug2) {
     try {
-        const res = await fetch(
-            `https://admin.modernworldtravel.com/api/destination/${slug1}/${slug2}`,
-            {
-                cache: 'no-store',
-            }
-        );
-        if (!res.ok) {
-            return null;
-        }
-        const response = await res.json();
+        const response = await drupalGet(`api/destination/${slug1}/${slug2}`);
         return response.data;
     } catch (error) {
+        rethrowIfDrupalDown(error);
         console.error("Error fetching destination details:", error);
         return null;
     }
@@ -48,6 +46,7 @@ export async function generateMetadata({ params }) {
             },
         };
     } catch (error) {
+        rethrowIfDrupalDown(error);
         return {
             title: 'Modern World Travel',
             description: 'Explore destinations',

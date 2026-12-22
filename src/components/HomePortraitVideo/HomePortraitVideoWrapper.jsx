@@ -1,19 +1,8 @@
-export const dynamic = "force-dynamic";
-import { QueryClient } from "@tanstack/react-query";
-import axios from "axios";
+import { drupalGet, rethrowIfDrupalDown } from "@/lib/drupal";
 import { HomePortraitVideo } from "./HomePortraitVideo";
-const PORTRAIT_VIDEO_API_URL = 'https://admin.modernworldtravel.com/api/home-portrait-video';
 export default async function HomePortraitVideoWrapper() {
-    const queryClient = new QueryClient();
     try {
-        const response = await queryClient.fetchQuery({
-            queryKey: ["portrait-videos"],
-            queryFn: async () => {
-                const res = await axios.get(PORTRAIT_VIDEO_API_URL);
-                return res.data;
-            },
-            staleTime: 0,
-        });
+        const response = await drupalGet("api/home-portrait-video");
         if (response?.status === true && Array.isArray(response.data)) {
             return (
                 <HomePortraitVideo
@@ -26,6 +15,7 @@ export default async function HomePortraitVideoWrapper() {
         }
 
     } catch (error) {
+        rethrowIfDrupalDown(error);
         return (
             <HomePortraitVideo
                 initialData={[]}

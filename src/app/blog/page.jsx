@@ -1,20 +1,16 @@
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+// Cached for 5 minutes (see src/lib/drupal.js); refreshed in the background.
+export const revalidate = 300;
+import { drupalGet, rethrowIfDrupalDown } from "@/lib/drupal";
 import React from 'react';
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || '';
 import BlogListPage from './BlogListPage';
 async function getBlogList() {
     try {
-        const res = await fetch(
-            'https://admin.modernworldtravel.com/api/blog',
-            { cache: 'no-store' }
-        );
-        if (!res.ok) {
-            return null;
-        }
-        return await res.json();
+        const response = await drupalGet('api/blog');
+        return response;
     } catch (error) {
-        console.error('Error fetching blog list:', error);
+        rethrowIfDrupalDown(error);
+        console.error("Error fetching blog list:", error);
         return null;
     }
 }
