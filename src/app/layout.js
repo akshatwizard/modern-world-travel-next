@@ -5,6 +5,7 @@ import { TopToBottomButton } from "@/components/TopToBottomButton/TopToBottomBut
 import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
 import Provider from "@/lib/provider";
+import VisitCounter from "@/components/VisitCounter/VisitCounter";
 import HeaderWrapper from "@/components/Header/HeaderWrapper";
 import FooterWrapper from "@/components/Footer/FooterWrapper";
 // Every page shows Drupal data (header menu, footer). Cache pages for 5
@@ -38,6 +39,7 @@ export default function RootLayout({ children }) {
         <Provider>
           <Suspense>
             <TopToBottomButton />
+            <VisitCounter />
           </Suspense>
           <HeaderWrapper />
           <main>
