@@ -1,55 +1,32 @@
-import { Resend } from "resend";
 import { EnquiryModalTemplate } from "@/components/Email/EnquiryModalTemplate";
-import { render } from "@react-email/components";
-const resend = new Resend(process.env.RESEND_API_KEY);
+import { isEmail, isPhone, PHONE_HINT } from "@/lib/contact-fields";
+import { FAILED, TOO_MANY, accepted, deliverEnquiry, freeText, oneLine, ownPageUrl, refuse, tooManyEnquiries } from "@/lib/enquiry";
 
+/** "Book This Tour" pop-up. */
 export async function POST(request) {
   try {
     const body = await request.json();
-    const { title, name, phone, email, message, source, currenturl } = body;
-    if (!name || !phone) {
-      return Response.json(
-        { error: "Missing required fields" },
-        { status: 400 },
-      );
-    }
-    if (email) {
-      const emailRegex = /\S+@\S+\.\S+/;
-      if (!emailRegex.test(email)) {
-        return Response.json(
-          { error: "Invalid email address" },
-          { status: 400 },
-        );
-      }
-    }
-    const emailHtml = await render(
-      <EnquiryModalTemplate
-        title={title}
-        name={name}
-        phone={phone}
-        email={email}
-        message={message}
-        source={source}
-        currenturl={currenturl}
-      />,
-    );
-    const { error } = await resend.emails.send({
-      from: "Modern World Travel <mwt@modernworldtravel.com>",
-      to: ["info@modernworldtravel.com", "modernworldtravel@gmail.com", "akshat@wizards.co.in"],
-      replyTo: email || undefined,
+    if (body.website) return accepted();
+    const title = oneLine(body.title, 200);
+    const name = oneLine(body.name, 100);
+    const phone = oneLine(body.phone, 30);
+    const email = oneLine(body.email, 150);
+    const message = freeText(body.message);
+    const currenturl = ownPageUrl(body.currenturl);
+    if (!name || !phone) return refuse("Missing required fields");
+    if (!isPhone(phone)) return refuse(PHONE_HINT);
+    if (email && !isEmail(email)) return refuse("Invalid email address");
+    if (tooManyEnquiries(request)) return refuse(TOO_MANY, 429);
+
+    const ok = await deliverEnquiry({
+      form: "book-tour",
       subject: `New Itinerary Enquiry From - ${name}`,
-      html: emailHtml,
+      element: <EnquiryModalTemplate {...{ title, name, phone, email, message, currenturl }} source={oneLine(body.source)} />,
+      record: { name, phone, email, about: title, message, pageUrl: currenturl },
     });
-    if (error) {
-      console.error("Resend error:", error.message);
-      return Response.json({ error: "Failed to send email" }, { status: 500 });
-    }
-    return Response.json({
-      success: true,
-      message: "Enquiry sent successfully",
-    });
+    return ok ? accepted() : refuse(FAILED, 500);
   } catch (error) {
     console.error("Server error:", error);
-    return Response.json({ error: "Internal server error" }, { status: 500 });
+    return refuse("Internal server error", 500);
   }
 }

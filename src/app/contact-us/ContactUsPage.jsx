@@ -1,5 +1,6 @@
 'use client';
 import React, { useState } from 'react';
+import { isPhone, PHONE_HINT } from "@/lib/contact-fields";
 import { toast, Toaster } from 'react-hot-toast';
 import BreadcrumbHeader from '@/components/BreadcrumbHeader/BreadcrumbHeader';
 import Link from 'next/link';
@@ -26,8 +27,8 @@ export default function ContactUsPage() {
         }
         if (!formData.phone.trim()) {
             newErrors.phone = 'Phone number is required';
-        } else if (!/^[\+]?[0-9\s\-\(\)]{10,}$/.test(formData.phone.replace(/\s/g, ''))) {
-            newErrors.phone = 'Please enter a valid phone number';
+        } else if (!isPhone(formData.phone)) {
+            newErrors.phone = PHONE_HINT;
         }
         if (!formData.email.trim()) {
             newErrors.email = 'Email is required';
@@ -274,7 +275,7 @@ export default function ContactUsPage() {
                                                             value={formData.phone}
                                                             onChange={handleInputChange}
                                                             placeholder="Phone *"
-                                                            maxLength={10}
+                                                            maxLength={20}
                                                             className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#004d91] transition-all ${errors.phone ? 'border-red-500!' : 'border-gray-300'
                                                                 }`}
                                                         />

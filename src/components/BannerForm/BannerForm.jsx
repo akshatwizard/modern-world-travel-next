@@ -1,6 +1,7 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import { format } from 'date-fns';
+import { isEmail, isPhone } from "@/lib/contact-fields";
 import { toast, Toaster } from 'react-hot-toast';
 import {
     Calendar as CalendarIcon,
@@ -42,10 +43,10 @@ export const BannerForm = () => {
         if (!formData.phoneEmail.trim()) {
             newErrors.phoneEmail = 'Phone or Email is required';
         } else {
-            const isEmail = /\S+@\S+\.\S+/.test(formData.phoneEmail);
-            const isPhone = /^[\+]?[0-9\s\-\(\)]{10,}$/.test(formData.phoneEmail.replace(/\s/g, ''));
+            const validEmail = isEmail(formData.phoneEmail);
+            const validPhone = isPhone(formData.phoneEmail);
 
-            if (!isEmail && !isPhone) {
+            if (!validEmail && !validPhone) {
                 newErrors.phoneEmail = 'Please enter a valid phone number or email';
             }
         }

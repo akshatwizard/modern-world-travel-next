@@ -1,53 +1,35 @@
-import React from "react";
-import { Resend } from "resend";
 import { HomeEmailTemplate } from "@/components/Email/HomeEmailTemplate";
-import { render } from "@react-email/components";
-const resend = new Resend(process.env.RESEND_API_KEY);
+import { isEmail, isPhone } from "@/lib/contact-fields";
+import { FAILED, TOO_MANY, accepted, deliverEnquiry, oneLine, refuse, tooManyEnquiries } from "@/lib/enquiry";
+
+/** Home page banner form. "phoneEmail" is one box that takes either. */
 export async function POST(request) {
   try {
-    console.log("API called");
-    if (!process.env.RESEND_API_KEY) {
-      console.error("RESEND_API_KEY is missing");
-      return Response.json(
-        { error: "Email service not configured" },
-        { status: 500 },
-      );
-    }
     const body = await request.json();
-    const { name, phoneEmail, destination, formattedDate } = body;
-    if (!name || !phoneEmail || !destination || !formattedDate) {
-      return Response.json(
-        { error: "Missing required fields" },
-        { status: 400 },
-      );
-    }
-    const emailHtml = await render(
-      React.createElement(HomeEmailTemplate, {
-        name,
-        phoneEmail,
-        destination,
-        formattedDate,
-      }),
-    );
-    const { data, error } = await resend.emails.send({
-      from: "Modern World Travel <mwt@modernworldtravel.com>",
-      to: ["info@modernworldtravel.com", "modernworldtravel@gmail.com", "akshat@wizards.co.in"],
+    if (body.website) return accepted("Email sent successfully");
+    const name = oneLine(body.name, 100);
+    const phoneEmail = oneLine(body.phoneEmail, 150);
+    const destination = oneLine(body.destination, 200);
+    const formattedDate = oneLine(body.formattedDate, 60);
+    if (!name || !phoneEmail || !destination || !formattedDate) return refuse("Missing required fields");
+    if (!isEmail(phoneEmail) && !isPhone(phoneEmail)) return refuse("Please enter a valid phone number or email");
+    if (tooManyEnquiries(request)) return refuse(TOO_MANY, 429);
+
+    const ok = await deliverEnquiry({
+      form: "home",
       subject: `Modern World Travel Home Enquiry from ${name}`,
-      html: emailHtml,
+      element: <HomeEmailTemplate {...{ name, phoneEmail, destination, formattedDate }} />,
+      record: {
+        name,
+        phone: isPhone(phoneEmail) ? phoneEmail : "",
+        email: isEmail(phoneEmail) ? phoneEmail : "",
+        about: destination,
+        month: formattedDate,
+      },
     });
-
-    if (error) {
-      console.error("Resend error:", error.message);
-      return Response.json({ error: JSON.stringify(error)}, { status: 500 });
-    }
-
-    return Response.json({
-      success: true,
-      message: "Email sent successfully",
-      data,
-    });
-  } catch (err) {
-    console.error("Home send email route error:", err);
-    return Response.json({ error: err.message }, { status: 500 });
+    return ok ? accepted("Email sent successfully") : refuse(FAILED, 500);
+  } catch (error) {
+    console.error("Server error:", error);
+    return refuse("Internal server error", 500);
   }
 }
