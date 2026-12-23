@@ -128,7 +128,7 @@ export function Footer({ initialData }) {
                                         </div>
                                         <span className="text-white">
                                             <a
-                                                href="https://api.whatsapp.com/send?phone=918299529846&text=Hello%20Modern%20Word%20Travel"
+                                                href="https://api.whatsapp.com/send?phone=918299529846&text=Hello%20Modern%20World%20Travel"
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="hover:text-emerald-600 transition-colors"

@@ -2,6 +2,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { isEmail, isPhone, PHONE_HINT } from "@/lib/contact-fields";
 import s from "./TravelPage.module.css";
+import { trackEnquiry } from "@/lib/analytics";
 
 const EMPTY = { name: "", phone: "", email: "", month: "", travellers: "2", website: "" };
 
@@ -53,6 +54,7 @@ export default function EnquiryForm({ heading = "Get a quote", about }) {
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error);
+      trackEnquiry("Page form", about);
       setStatus("sent");
     } catch (error) {
       setFailure(error.message || "Your enquiry could not be sent. Please try again, or call us.");

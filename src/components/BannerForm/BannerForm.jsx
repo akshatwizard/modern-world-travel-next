@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import dynamic from 'next/dynamic';
+import { trackEnquiry } from "@/lib/analytics";
 import {
     Popover,
     PopoverContent,
@@ -105,6 +106,7 @@ export const BannerForm = () => {
             });
             const result = await response.json();
             if (response.ok) {
+                trackEnquiry('Home page');
                 setFormData({
                     name: '',
                     phoneEmail: '',
