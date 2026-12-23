@@ -1,4 +1,5 @@
 import Script from "next/script";
+import ContactTaps from "./ContactTaps";
 
 /** Modern World Travel property in Google Analytics (a public ID, not a secret). */
 const GA_ID = "G-EYDMFQQDY6";
@@ -20,6 +21,7 @@ gtag('js', new Date());
 gtag('config', '${GA_ID}');`}
       </Script>
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+      <ContactTaps />
     </>
   );
 }

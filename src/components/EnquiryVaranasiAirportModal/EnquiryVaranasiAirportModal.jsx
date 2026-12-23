@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { isPhone, PHONE_HINT } from "@/lib/contact-fields";
 import { toast, Toaster } from 'react-hot-toast';
+import { trackEnquiry } from "@/lib/analytics";
 
 const FORM_CITIES = ['', 'Bodhgaya', 'Ayodhya', 'Prayagraj', 'Varanasi (Kashi)'];
 const FORM_GUESTS = ['', '1-2', '3-4', '5-6', '7-10', '10+'];
@@ -188,6 +189,7 @@ export const EnquiryVaranasiAirportModal = ({ isOpen, onClose, defaultCity, curr
       const result = await response.json();
 
       if (response.ok) {
+        trackEnquiry('Airport services');
         setSubmitted(true);
         toast.success('Enquiry submitted successfully! We will contact you soon.');
         setTimeout(() => {

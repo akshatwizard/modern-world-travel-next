@@ -8,6 +8,7 @@ import { Heading } from '@/components/Heading/Heading';
 import { ChevronLeft } from 'lucide-react';
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
 import { FiSend } from 'react-icons/fi';
+import { trackEnquiry } from "@/lib/analytics";
 export default function ContactUsPage() {
     const [loading, setLoading] = useState(false);
     const [errors, setErrors] = useState({});
@@ -75,6 +76,7 @@ export default function ContactUsPage() {
             });
             const result = await response.json();
             if (response.ok) {
+                trackEnquiry('Contact page');
                 setFormData({
                     name: '',
                     phone: '',
