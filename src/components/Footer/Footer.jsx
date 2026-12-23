@@ -1,6 +1,6 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from 'react-icons/fa';
+import { FaMapMarkerAlt, FaWhatsapp, FaPhoneAlt, FaEnvelope } from 'react-icons/fa';
 import HoverLink from '../ui/HoverLink';
 export function Footer({ initialData }) {
     const destinations = Array.isArray(initialData)
@@ -122,21 +122,21 @@ export function Footer({ initialData }) {
                                         </span>
                                     </li>
 
-                                    {/* <li className="flex items-start mb-4">
+                                    <li className="flex items-start mb-4">
                                         <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[#eb6605] flex items-center justify-center mr-3">
                                             <FaWhatsapp className="text-white text-sm" />
                                         </div>
                                         <span className="text-white">
                                             <a
-                                                href="https://api.whatsapp.com/send?phone=918299529846&text=Hello%20Modern%20World%20Travel"
+                                                href="https://api.whatsapp.com/send?phone=919839901531&text=Hello%20Modern%20World%20Travel"
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="hover:text-emerald-600 transition-colors"
+                                                className="text-white"
                                             >
-                                                +91 8299 529 846
+                                                WhatsApp<br />+91 98399 01531
                                             </a>
                                         </span>
-                                    </li> */}
+                                    </li>
 
                                     <li className="flex items-start">
                                         <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[#eb6605] flex items-center justify-center mr-3">
