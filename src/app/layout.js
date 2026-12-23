@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { TopToBottomButton } from "@/components/TopToBottomButton/TopToBottomButton";
 import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
+import GoogleAnalytics from "@/components/GoogleAnalytics/GoogleAnalytics";
 import VisitCounter from "@/components/VisitCounter/VisitCounter";
 import HeaderWrapper from "@/components/Header/HeaderWrapper";
 import FooterWrapper from "@/components/Footer/FooterWrapper";
@@ -41,6 +42,7 @@ export default function RootLayout({ children }) {
             {children}
             <FooterWrapper />
           </main>
+          <GoogleAnalytics />
       </body>
     </html>
   );
