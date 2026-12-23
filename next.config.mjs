@@ -46,6 +46,9 @@ const nextConfig = {
       { source: "/destination/mount-abu-packages/dilwara-temples-", destination: "/destination/mount-abu-packages/dilwara-temples", permanent: true },
       { source: "/destination/vrindavan-packages/banke-bihari-temple-", destination: "/destination/vrindavan-packages/banke-bihari-temple", permanent: true },
 
+      // City Palace (Jaipur) was filed under Jodhpur until 23 Dec 2026
+      { source: "/destination/jodhpur-the-blue-city-packages/city-palace-jaipur", destination: "/destination/jaipur-the-pink-city-packages/city-palace-jaipur", permanent: true },
+
       // Duplicate city records merged into one canonical city each
       // (api_front_module update 7005). Specific rules above win because
       // Next.js checks redirects in order.
