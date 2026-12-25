@@ -6,9 +6,10 @@ const EVENTS = [
   [/^tel:/i, "phone_tap"],
   [/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i, "whatsapp_tap"],
   [/^mailto:/i, "email_tap"],
+  [/^https:\/\/www\.(instagram|facebook|youtube|threads)\.com\//i, "social_tap"],
 ];
 
-/** Records taps on our phone numbers, WhatsApp and email links, on every page. */
+/** Records taps on our phone numbers, WhatsApp, email and social media links, on every page. */
 export default function ContactTaps() {
   useEffect(() => {
     const onClick = (event) => {

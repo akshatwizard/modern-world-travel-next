@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { FaMapMarkerAlt, FaWhatsapp, FaPhoneAlt, FaEnvelope } from 'react-icons/fa';
 import HoverLink from '../ui/HoverLink';
+import SocialLinks from '../SocialLinks/SocialLinks';
 export function Footer({ initialData }) {
     const destinations = Array.isArray(initialData)
     ? initialData.slice(0, 6)
@@ -36,10 +37,7 @@ export function Footer({ initialData }) {
                                 <div className="footerSocials">
                                     <div className="footerSocials__title">Follow Us</div>
                                     <div className="footerSocials__icons">
-                                        <a href="#" className="icon-facebook" />
-                                        <a href="#" className="icon-twitter" />
-                                        <a href="#" className="icon-instagram" />
-                                        <a href="#" className="icon-linkedin" />
+                                        <SocialLinks />
                                     </div>
                                 </div>
                             </div>

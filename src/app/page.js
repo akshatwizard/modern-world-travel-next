@@ -13,6 +13,7 @@ import HomePortraitImageWrapper from "@/components/HomePortraitImage/HomePortrai
 import BannerWrapper from "@/components/Banner/BannerWrapper";
 import HomePortraitVideoWrapper from "@/components/HomePortraitVideo/HomePortraitVideoWrapper";
 import { BannerForm } from "@/components/BannerForm/BannerForm";
+import { SOCIAL } from "@/lib/social";
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "";
 export const metadata = {
@@ -63,9 +64,25 @@ export const metadata = {
   },
   category: "travel",
 };
+
+/** Company details for Google, with our social media pages. */
+const COMPANY = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "TravelAgency",
+  name: "Modern World Travel",
+  url: "https://www.modernworldtravel.com",
+  logo: "https://www.modernworldtravel.com/assets/modern-img/logo-mwt.webp",
+  image: "https://www.modernworldtravel.com/assets/modern-img/banner/International.jpg",
+  telephone: "+91 98399 01531",
+  email: "mwt@modernworldtravel.com",
+  address: { "@type": "PostalAddress", streetAddress: "Mumukshu Bhawan, Assi", addressLocality: "Varanasi", addressRegion: "Uttar Pradesh", postalCode: "221005", addressCountry: "IN" },
+  sameAs: SOCIAL.map((page) => page.url),
+});
+
 export default function Home() {
   return (
-      <>      
+      <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: COMPANY }} />
       <BannerForm />
       <HomeLandscapeImageWrapper />
       <Suspense fallback={<Spinner />}>
