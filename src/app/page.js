@@ -96,6 +96,7 @@ export default function Home() {
       <Suspense fallback={<Spinner />}>
         <HomeWhyChoose />
       </Suspense>
+      <Testimonials />
       <Suspense fallback={<Spinner />}>
         <HomeInternationalTourPackagesWrapper />
       </Suspense>
