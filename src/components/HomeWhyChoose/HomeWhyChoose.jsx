@@ -13,40 +13,40 @@ export const HomeWhyChoose = () => {
                                 <div className="sec-title mb-3">
                                     <Heading
                                         level={2}
-                                        text="Why Choose the Best Travel Agency in Varanasi ?"
+                                        text="An experienced travel agency in Varanasi, since 2008"
                                         className="text-30 md:text-24 mb-1"
                                     /> 
                                     <p>
-                                       The focus is simple: helping you find the right travel experience at the best value. You get access to a wide range of customized tour packages and well-planned itineraries for family trips, group tours, and corporate travel. With strong attention to reliability, comfort, and smooth execution, your journey stays stress-free, organized, and truly memorable.
+                                       Whatever your journey needs, you get it from one place: hotels, cars, guides, boats, temple visits, group tours and holidays abroad. We know Varanasi and its people well, and our network reaches across Uttar Pradesh, Bihar and Asia. You get honest advice before you book, and quick help when plans change.
                                     </p>
                                     
                                 </div>
                                 <ul className="list-style-one clearfix pb-5">
                                     <li>
                                         <a className="gradient-color">
-                                            <i className="icon-arrow-right gradient-color" /> Professional Tour Guides
+                                            <i className="icon-arrow-right gradient-color" /> One contact for your whole trip
                                         </a>
                                     </li>
                                     <li>
                                         <a  className="gradient-color">
                                             <i className="icon-arrow-right gradient-color" />
-                                            Trusted & Quality Travel Services
+                                            Honest advice before you book
                                         </a>
                                     </li>
                                     <li>
                                         <a className="gradient-color">
-                                            <i className="icon-arrow-right gradient-color" /> Flexible & Customized Packages
+                                            <i className="icon-arrow-right gradient-color" /> Own vehicles and licensed guides
                                         </a>
                                     </li>
                                     <li>
                                         <a className="gradient-color">
-                                            <i className="icon-arrow-right gradient-color" /> Dedicated Support Throughout
+                                            <i className="icon-arrow-right gradient-color" /> A strong network of hotels and partners
                                         </a>
                                     </li>
                                     <li>
                                         <a className="gradient-color">
                                             <i className="icon-arrow-right gradient-color" /> 
-                                            Reliable & Hassle-Free Planning
+                                            Quick solutions when plans change
                                         </a>
                                     </li>
                                 </ul>
@@ -54,7 +54,7 @@ export const HomeWhyChoose = () => {
                                     <HoverLink 
                                         href="/about-us" 
                                         className="py-2! px-5! inline-block tracking-wide align-middle duration-500 text-base text-center bg-logo-color1 text-white rounded-md hover:!text-white">
-                                        About Us
+                                        More about us
                                     </HoverLink>
                                 </div>
                             </div>
