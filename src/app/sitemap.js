@@ -82,6 +82,14 @@ function cityPages(feed) {
     .map((city) => page(`/city/${city.url}`, "weekly", 0.7, city.changed));
 }
 
+// One address per day of a tour: /tour-package/{tour}/day-1, day-2, …
+// No date here: the feed knows when the tour was changed, not each day.
+function dayPages(packages) {
+  return list(packages)
+    .filter((item) => item.url)
+    .flatMap((item) => Array.from({ length: Number(item.days) || 0 }, (_, i) => page(`/tour-package/${item.url}/day-${i + 1}`, "weekly", 0.6)));
+}
+
 export default async function sitemap() {
   const [feed, menu, blogs, tours] = await Promise.all([
     getData("sitemap"),
@@ -94,6 +102,7 @@ export default async function sitemap() {
     ...STATIC_PAGES.map(([path, often, priority]) => page(path, often, priority)),
     // Pages with a real change date come first, because the first copy of an address wins.
     ...list(feed?.package).filter((item) => item.url).map((item) => page(`/tour-package/${item.url}`, "weekly", 0.9, item.changed)),
+    ...dayPages(feed?.package),
     ...cityPages(feed),
     ...list(feed?.destination)
       .filter((item) => item?.city_url && item?.destination_url)
