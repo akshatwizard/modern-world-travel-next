@@ -1,6 +1,7 @@
 'use client';
 import React, { useEffect } from 'react'
 import HoverLink from '../ui/HoverLink';
+import SocialLinks from "@/components/SocialLinks/SocialLinks";
 import { usePathname } from 'next/navigation';
 import dynamic from 'next/dynamic';
 
@@ -216,32 +217,8 @@ export function Header({ menuList }) {
                                 <div className="mt-6"><a style={{ color: "#fff" }} href="tel:+919839901531">+91 98399 01531</a></div>
                             </div>
 
-                            <div className="d-flex items-center x-gap-10 pt-30">
-
-                                <div>
-                                    <a className="d-block" href="" target="_blank">
-                                        <i className="icon-facebook text-[white]"></i>
-                                    </a>
-                                </div>
-
-                                <div>
-                                    <a className="d-block" href="" target="_blank">
-                                        <i className="icon-twitter text-[white]"></i>
-                                    </a>
-                                </div>
-
-                                <div>
-                                    <a className="d-block" href="" target="_blank">
-                                        <i className="icon-instagram text-[white]"></i>
-                                    </a>
-                                </div>
-
-                                <div>
-                                    <a className="d-block" href="" target="_blank">
-                                        <i className="icon-linkedin text-[white]"></i>
-                                    </a>
-                                </div>
-
+                            <div className="d-flex items-center pt-30" style={{ gap: 4, marginLeft: -11 }}>
+                                <SocialLinks className="d-flex items-center justify-center w-10 h-10" size={20} color="#fff" />
                             </div>
                         </div>
                     </div>
