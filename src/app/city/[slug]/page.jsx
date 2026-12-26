@@ -9,6 +9,7 @@ export async function generateStaticParams() {
 import { redirect } from "next/navigation";
 import React from 'react';
 import CityPage from './CityPage';
+import { getMoments } from "@/lib/moments";
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || '';
 async function getCityDetails(slug) {
     try {
@@ -62,5 +63,6 @@ export default async function Page({ params }) {
     if (!placeData?.status || !placeData.city) {
         redirect("/");
     }
-    return <CityPage initialData={placeData} slug={slug} />;
+    const moments = (await getMoments()).filter((moment) => moment.city?.url === (placeData.city.city_url || slug));
+    return <CityPage initialData={placeData} slug={slug} moments={moments} />;
 }

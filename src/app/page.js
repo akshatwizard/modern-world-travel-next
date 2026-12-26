@@ -1,3 +1,4 @@
+import HomeGuestMoments from "@/components/GuestMoments/HomeGuestMoments";
 import Image from "next/image";
 import { Suspense } from "react";
 import { HomeAbout } from "@/components/HomeAbout/HomeAbout";
@@ -96,7 +97,12 @@ export default function Home() {
       <Suspense fallback={<Spinner />}>
         <HomeWhyChoose />
       </Suspense>
-      <Testimonials />
+      <Suspense fallback={null}>
+        <HomeGuestMoments />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Testimonials />
+      </Suspense>
       <Suspense fallback={<Spinner />}>
         <HomeInternationalTourPackagesWrapper />
       </Suspense>

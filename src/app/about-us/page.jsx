@@ -1,4 +1,9 @@
+import { MomentStrip } from "@/components/GuestMoments/GuestMoments";
+import { getMoments, MIN_STRIP } from "@/lib/moments";
 import { Content, LinkRows, PlainButton, QuoteButton, Rich, Section, Split, TravelPage, PHONE, PHONE_LINK } from "@/components/TravelPage/TravelPage";
+
+// Refreshed at once when a guest photo is saved in the admin panel.
+export const revalidate = 300;
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "";
 const title = "About Us | Travel Agency in Varanasi Since 2008";
@@ -23,7 +28,8 @@ export const metadata = {
 
 const list = (...items) => ({ kind: "list", items });
 
-export default function AboutUsPage() {
+export default async function AboutUsPage() {
+  const moments = await getMoments();
   return (
     <TravelPage
       crumbs={[{ name: "Home", href: "/" }]}
@@ -72,6 +78,8 @@ export default function AboutUsPage() {
           { href: "/international-tour-package", title: "Holidays abroad", note: "Six countries" },
         ]} />
       </Section>
+
+      {moments.length >= MIN_STRIP && <Section title="Some of our guests"><MomentStrip moments={moments} count={3} /></Section>}
     </TravelPage>
   );
 }
