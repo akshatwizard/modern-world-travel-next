@@ -1,4 +1,5 @@
 import { Related } from "@/components/TravelPage/Article";
+import { MomentStrip } from "@/components/GuestMoments/GuestMoments";
 import AirportServices from "@/components/TravelPage/AirportServices";
 import {
   Cards, Gallery, LinkRows, PHONE, PHONE_LINK, PlainButton, QuoteButton, Rich, Section, TravelPage,
@@ -7,7 +8,7 @@ import { duration, findFact, plainText, richText, section, summary, takeLead } f
 
 const OPENING = [/^(opening|visiting|temple opening|temple) hours|^(temple )?timings?$/i, /^(open )?daily$/i, /^open( days)?$/i, /^temple open/i];
 
-export default function CityPage({ initialData }) {
+export default function CityPage({ initialData, moments = [] }) {
   const { city, destinations = [], tour_cover: tours = [], airport_services: airport = [] } = initialData;
   const name = plainText(city.title);
   const details = richText(city.city_details);
@@ -51,6 +52,7 @@ export default function CityPage({ initialData }) {
       )}
       {airport.length > 0 && <Section title="Airport cab and transfers"><AirportServices services={airport} /></Section>}
       <Related related={initialData.related} name={name === "Varanasi Sarnath" ? "Varanasi" : name} show={["guides", "experiences"]} />
+      {moments.length > 0 && <Section title={`Our guests in ${name === "Varanasi Sarnath" ? "Varanasi" : name}`}><MomentStrip moments={moments} count={3} /></Section>}
       {gallery.length > 1 && <Section title={`${name} in pictures`}><Gallery images={gallery} /></Section>}
     </TravelPage>
   );

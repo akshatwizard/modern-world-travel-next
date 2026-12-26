@@ -1,4 +1,5 @@
 import { DRUPAL_BASE_URL } from "@/lib/drupal";
+import { getMoments } from "@/lib/moments";
 
 export const dynamic = "force-static";
 export const revalidate = 3600;
@@ -91,15 +92,18 @@ function dayPages(packages) {
 }
 
 export default async function sitemap() {
-  const [feed, menu, blogs, tours] = await Promise.all([
+  const [feed, menu, blogs, tours, moments] = await Promise.all([
     getData("sitemap"),
     getData("header-menu"),
     getData("blog"),
     getData("international-tour-package"),
+    getMoments(),
   ]);
 
   const pages = [
     ...STATIC_PAGES.map(([path, often, priority]) => page(path, often, priority)),
+    // Only once the team has added photos.
+    ...(moments.length ? [page("/guest-moments", "weekly", 0.6, Math.max(...moments.map((moment) => Number(moment.changed) || 0)))] : []),
     // Pages with a real change date come first, because the first copy of an address wins.
     ...list(feed?.package).filter((item) => item.url).map((item) => page(`/tour-package/${item.url}`, "weekly", 0.9, item.changed)),
     ...dayPages(feed?.package),

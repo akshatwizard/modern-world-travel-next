@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { FaMapMarkerAlt, FaWhatsapp, FaPhoneAlt, FaEnvelope } from 'react-icons/fa';
 import HoverLink from '../ui/HoverLink';
 import SocialLinks from '../SocialLinks/SocialLinks';
-export function Footer({ initialData }) {
+export function Footer({ initialData, guests = false }) {
     const destinations = Array.isArray(initialData)
     ? initialData.slice(0, 6)
     : [];
@@ -73,6 +73,11 @@ export function Footer({ initialData }) {
                                     <HoverLink className="d-block fw-500" href="/blog">
                                         Blog
                                     </HoverLink>
+                                    {guests && (
+                                        <HoverLink className="d-block fw-500" href="/guest-moments">
+                                            Guest Moments
+                                        </HoverLink>
+                                    )}
                                     <HoverLink className="d-block fw-500" href="/contact-us">
                                         Contact Us
                                     </HoverLink>
