@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   htmlLimitedBots: /.*/,
+  // Fonts for the PDF of the weekly report, read from disk at run time.
+  outputFileTracingIncludes: { "/api/weekly-report": ["./src/lib/weekly-report/fonts/*"] },
   images: {
     qualities: [62, 75], // 62 for small cards, 75 for everything else
     remotePatterns: [
