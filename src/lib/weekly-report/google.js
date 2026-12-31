@@ -1,42 +1,33 @@
-import { createSign } from "node:crypto";
-
 /**
- * Reads Google Search Console and Google Analytics with a "service account":
- * a Google login made only for this report, with permission to read.
+ * Reads Google Search Console and Google Analytics with the permission of the
+ * person who owns both, for reading only.
  *
- * GOOGLE_SERVICE_ACCOUNT (Vercel) holds the content of its JSON key file.
+ * Google's "service accounts" would be the usual way, but since April 2026
+ * Search Console and Analytics refuse new ones ("email not found").
+ *
+ * Settings in Vercel: GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET (Google Cloud
+ * project "mwt-weekly-report") and GOOGLE_REFRESH_TOKEN, the permission itself.
+ * To end it: https://myaccount.google.com/connections
  */
-const SCOPES = "https://www.googleapis.com/auth/webmasters.readonly https://www.googleapis.com/auth/analytics.readonly";
-
-const encode = (value) => Buffer.from(typeof value === "string" ? value : JSON.stringify(value)).toString("base64url");
-
-function account() {
-  const raw = process.env.GOOGLE_SERVICE_ACCOUNT;
-  if (!raw) throw new Error("The setting GOOGLE_SERVICE_ACCOUNT is missing in Vercel.");
-  let key;
-  try {
-    key = JSON.parse(raw);
-  } catch {
-    throw new Error("GOOGLE_SERVICE_ACCOUNT is not complete. Paste the whole content of the key file, from { to }.");
-  }
-  if (!key.client_email || !key.private_key) throw new Error("GOOGLE_SERVICE_ACCOUNT is not a service account key.");
-  return { email: key.client_email, privateKey: key.private_key.replace(/\\n/g, "\n") };
-}
+const SETTINGS = ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN"];
 
 /** Logs in once and returns a function that calls Google. */
 export async function connect() {
-  const { email, privateKey } = account();
-  const now = Math.floor(Date.now() / 1000);
-  const claim = `${encode({ alg: "RS256", typ: "JWT" })}.${encode({ iss: email, scope: SCOPES, aud: "https://oauth2.googleapis.com/token", iat: now - 30, exp: now + 3000 })}`;
-  const signature = createSign("RSA-SHA256").update(claim).sign(privateKey, "base64url");
+  const [id, secret, permission] = SETTINGS.map((name) => (process.env[name] || "").trim());
+  const missing = SETTINGS.filter((name) => !process.env[name]?.trim());
+  if (missing.length) throw new Error(`Missing in the Vercel settings: ${missing.join(", ")}.`);
+
   const login = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
-    body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: `${claim}.${signature}` }),
+    body: new URLSearchParams({ grant_type: "refresh_token", client_id: id, client_secret: secret, refresh_token: permission }),
     cache: "no-store",
     signal: AbortSignal.timeout(20000),
   });
-  const { access_token: token, error_description: problem } = await login.json().catch(() => ({}));
-  if (!token) throw new Error(`Google refused the login: ${problem || `HTTP ${login.status}`}`);
+  const { access_token: token, error, error_description: problem } = await login.json().catch(() => ({}));
+  if (!token) {
+    if (error === "invalid_grant") throw new Error("The Google permission has ended. Please give it again and save the new GOOGLE_REFRESH_TOKEN in Vercel.");
+    throw new Error(`Google refused the login: ${problem || error || `HTTP ${login.status}`}`);
+  }
 
   return async function call(url, body) {
     for (let attempt = 1; ; attempt++) {
