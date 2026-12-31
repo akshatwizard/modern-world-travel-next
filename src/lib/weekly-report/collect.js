@@ -27,7 +27,7 @@ async function property(call) {
   const { siteEntry = [] } = await call(`${SEARCH}/webmasters/v3/sites`);
   const ours = siteEntry.filter((site) => site.permissionLevel !== "siteUnverifiedUser" && site.siteUrl.replace(/\/$/, "").endsWith(DOMAIN));
   const found = [`sc-domain:${DOMAIN}`, `${SITE}/`].map((url) => ours.find((site) => site.siteUrl === url)).find(Boolean) || ours[0];
-  if (!found) throw new Error("The report's Google account has no access to modernworldtravel.com in Search Console.");
+  if (!found) throw new Error("The Google account that gave the permission has no access to modernworldtravel.com in Search Console.");
   return found.siteUrl;
 }
 
