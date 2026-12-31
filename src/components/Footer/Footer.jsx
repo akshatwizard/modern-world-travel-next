@@ -171,9 +171,9 @@ export function Footer({ initialData, guests = false }) {
                         {/* <div className="row justify-center items-center">                           
                             <div className="col-auto">
                                 <div className="footer__links d-flex items-center gap-1 lg:gap-4 md:gap-1">
-                                    <HoverLink href="/privacy-policy" className="text-gray-400! text-14 transition-colors">
+                                    <a href="#" className="text-gray-400! text-14 transition-colors">
                                         Privacy Policy
-                                    </HoverLink>
+                                    </a>
                                     <span className="text-white">|</span>
                                     <a href="#" className="text-gray-400!  hover:text-white text-14 transition-colors">
                                         Terms & Conditions
@@ -192,7 +192,7 @@ export function Footer({ initialData, guests = false }) {
                                     <a href="https://www.modernworldtravel.com/" className="text-gray-400 hover:text-white mx-1 transition-colors">
                                         www.modernworldtravel.com
                                     </a>
-                                    , All Rights Reserved. | Website Designed & Maintained by{' '}
+                                    , All Rights Reserved. | <HoverLink href="/privacy-policy" className="text-gray-400 hover:text-white transition-colors">Privacy Policy</HoverLink> | Website Designed & Maintained by{' '}
                                     <a
                                         href="https://wizards.co.in/"
                                         target="_blank"
