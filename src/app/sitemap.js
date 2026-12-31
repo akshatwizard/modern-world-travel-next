@@ -28,6 +28,7 @@ const STATIC_PAGES = [
   ["", "daily", 1],
   ["/about-us", "monthly", 0.8],
   ["/contact-us", "monthly", 0.8],
+  ["/for-travel-agents", "monthly", 0.6],
   ["/privacy-policy", "yearly", 0.2],
   ["/international-tour-package", "monthly", 0.8],
   ["/varanasi-airport-services", "monthly", 0.8],

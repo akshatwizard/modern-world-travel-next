@@ -69,7 +69,7 @@ export default async function AboutUsPage() {
       </Section>
 
       <Section title="A network you can rely on">
-        <Rich html="<p>In more than 15 years, we have built up a wide network of hotels, drivers, guides, boatmen and priests in Uttar Pradesh and Bihar. We also work with partners in other parts of India and in Asia. So there is always somebody close to you who can help.</p><p>Travel agents from other cities trust us too. We look after their guests in Varanasi and on the Buddhist circuit.</p>" />
+        <Rich html="<p>In more than 15 years, we have built up a wide network of hotels, drivers, guides, boatmen and priests in Uttar Pradesh and Bihar. We also work with partners in other parts of India and in Asia. So there is always somebody close to you who can help.</p><p>Travel agents from other cities trust us too. We look after their guests in Varanasi and on the Buddhist circuit. <a href='/for-travel-agents'>More for travel agents</a></p>" />
         <LinkRows items={[
           { href: "/city/varanasi-sarnath-packages", title: "Varanasi and Sarnath", note: "Our home" },
           { href: "/tours-location/kashi-prayagraj-circuit-12", title: "Kashi, Prayagraj and Ayodhya", note: "Pilgrimage tours" },

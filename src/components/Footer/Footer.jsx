@@ -78,6 +78,9 @@ export function Footer({ initialData, guests = false }) {
                                             Guest Moments
                                         </HoverLink>
                                     )}
+                                    <HoverLink className="d-block fw-500" href="/for-travel-agents">
+                                        For Travel Agents
+                                    </HoverLink>
                                     <HoverLink className="d-block fw-500" href="/contact-us">
                                         Contact Us
                                     </HoverLink>
