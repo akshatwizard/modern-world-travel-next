@@ -10,7 +10,7 @@ export const metadata = { title, description, alternates: { canonical: `${baseUr
 export default function PrivacyPolicyPage() {
   return (
     <ListPage crumbs={[{ name: "Home", href: "/" }]} title="Privacy policy" lead="This page explains what information we collect, why we need it, and what you can ask us to do with it. Last changed on 31 December 2026.">
-      <div style={{ maxWidth: 760 }}>
+      <div style={{ maxWidth: 760, display: "grid", gap: 40 }}>
         <Section title="Who we are">
           <Rich html="<p>Modern World Travel is a travel agency in Varanasi. Our office is at Mumukshu Bhawan, Assi, Varanasi 221005, India. For any question about your information, write to <a href='mailto:mwt@modernworldtravel.com'>mwt@modernworldtravel.com</a> or call <a href='tel:+919839901531'>+91 98399 01531</a>.</p>" />
         </Section>
