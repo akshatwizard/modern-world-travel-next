@@ -192,7 +192,7 @@ export function Footer({ initialData, guests = false }) {
                                     <a href="https://www.modernworldtravel.com/" className="text-gray-400 hover:text-white mx-1 transition-colors">
                                         www.modernworldtravel.com
                                     </a>
-                                    , All Rights Reserved. | Website Designed & Maintained by{' '}
+                                    , All Rights Reserved. | <HoverLink href="/privacy-policy" className="text-gray-400 hover:text-white transition-colors">Privacy Policy</HoverLink> | Website Designed & Maintained by{' '}
                                     <a
                                         href="https://wizards.co.in/"
                                         target="_blank"
